@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ahmed · Data scientist</title>
+<meta name="description" content="Muhammad Ahmed, data scientist in Calgary. I turn messy data into decisions, and build the tools that act on them.">
+<meta property="og:title" content="Muhammad Ahmed · Data scientist">
+<meta property="og:description" content="Data science, research and AI products. MDSA at the University of Calgary, previously Lead AI Data Analyst at S&amp;P Global.">
+<meta property="og:url" content="https://mahmedkpk.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: clean SaaS-style portfolio with an Apple finish and a highlighter touch
+   IDEA a product landing page, marked up with a highlighter
+   PICTURE the hero card: statement headline with two marker strokes, CTA, three pillars; the viewer picker heads the work section it controls
+   COLOUR four sampled themes on one neutral base (cobalt, violet, forest, ink and orange), each with a dark mode; one accent per theme
+   TYPE system font (SF on Apple devices) with Inter Tight for display
+   LAYOUT nav, hero card, project tiles for the chosen view; phone stacks and the tab list scrolls */
+/* neutral base, shared by every theme */
+:root{color-scheme:light;--bg:#ffffff;--page:#ffffff;--tile:#f5f5f7;--mute:#5b6577;--line:#e5e7eb;--cap:rgba(118,118,128,.12);--thumb:#ffffff;--shadow:0 10px 30px -20px rgba(15,27,45,.35);--lift:0 18px 40px -22px rgba(15,27,45,.35)}
+:root.dark{color-scheme:dark;--mute:#9aa3b2;--cap:rgba(118,118,128,.24);--shadow:none;--lift:0 18px 40px -22px rgba(0,0,0,.7)}
+/* 1 Cobalt */
+:root,:root[data-pal=cobalt]{--ink:#0f1b2d;--acc:#2251ff;--accink:#fff;--mark:#ffe36e;--markink:#0f1b2d}
+:root.dark,:root.dark[data-pal=cobalt]{--bg:#0d1526;--page:#0a1120;--tile:#111b30;--ink:#e8edf6;--line:#1f2b44;--thumb:#2b3a5c;--acc:#7c9bff;--accink:#0a1120;--mark:rgba(255,227,110,.85);--markink:#0f1b2d}
+/* 2 Violet */
+:root[data-pal=violet]{--ink:#18181b;--acc:#5b4fe0;--accink:#fff;--mark:#e3defe;--markink:#18181b}
+:root.dark[data-pal=violet]{--bg:#111116;--page:#0b0b0f;--tile:#17171e;--ink:#ededf2;--line:#26262f;--thumb:#2e2d3a;--acc:#9a91ff;--accink:#0b0b0f;--mark:rgba(154,145,255,.35);--markink:#ededf2}
+/* 3 Forest */
+:root[data-pal=forest]{--ink:#10211b;--acc:#0e7c56;--accink:#fff;--mark:#cdeedd;--markink:#10211b}
+:root.dark[data-pal=forest]{--bg:#0d1714;--page:#09110e;--tile:#111e1a;--ink:#e6efe9;--line:#1d2e28;--thumb:#24382f;--acc:#4fd1a1;--accink:#09110e;--mark:rgba(79,209,161,.3);--markink:#e6efe9}
+/* 4 Ink & Orange */
+:root[data-pal=ember]{--ink:#111111;--acc:#e8501f;--accink:#fff;--mark:#ffdccb;--markink:#111111}
+:root.dark[data-pal=ember]{--bg:#111111;--page:#0a0a0a;--tile:#171717;--ink:#ededed;--line:#262626;--thumb:#2c2c2c;--acc:#ff7a4d;--accink:#0a0a0a;--mark:rgba(255,122,77,.32);--markink:#ededed}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(20px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;font-size:14px;color:var(--mute)}
+nav b{margin-right:auto;color:var(--ink);font-size:17px;font-weight:600}
+nav a{text-decoration:none;color:inherit}nav a:hover{color:var(--ink)}
+.toggle{all:unset;cursor:pointer;border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);background:var(--cap)}
+.toggle:focus-visible{outline:2px solid var(--acc)}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.2vw,44px);box-shadow:var(--shadow);margin-top:clamp(20px,3.5vw,40px)}
+.eb{font-size:14px;font-weight:600;color:var(--acc)}
+h1{font:700 clamp(30px,4vw,48px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.022em;margin:10px 0 0;max-width:17em}
+.mk{background:linear-gradient(104deg,transparent 0 1%,var(--mark) 3% 96%,transparent 99%);background-size:100% 72%;background-position:0 75%;background-repeat:no-repeat;padding:0 .1em;color:var(--markink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lo{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:.09em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.lede{color:var(--mute);font-size:18px;max-width:38em;margin:16px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+/* pill tabs: same behaviour as the beui-tabs "pill" variant, a primary pill slides under the active trigger */
+.viewer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.whead{margin-bottom:22px}
+.vl{font-size:13px;font-weight:600;color:var(--mute)}
+.tabs{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.6);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--thumb);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(15,27,45,.08),0 6px 16px -6px rgba(15,27,45,.22);transition:transform .45s cubic-bezier(.16,1,.3,1),width .45s cubic-bezier(.16,1,.3,1)}
+.tab{all:unset;position:relative;z-index:1;cursor:pointer;white-space:nowrap;padding:7px 15px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);transition:color .2s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600}
+.tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+:root.dark .tabs{box-shadow:inset 0 0 0 1px var(--line)}
+:root.dark .ind{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.1),0 4px 12px -4px rgba(0,0,0,.6)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:26px}
+.btn{display:inline-block;padding:12px 24px;border-radius:980px;font-size:17px;font-weight:500;background:var(--acc);color:var(--accink);text-decoration:none;transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.more{font-size:17px;color:var(--acc);text-decoration:none;font-weight:500}
+.more:hover{text-decoration:underline}
+.more::after{content:" ›";font-size:1.15em}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.pillar{border-radius:18px;padding:20px;background:var(--bg);border:1px solid var(--line)}
+.pillar b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.pillar b svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pillar span{display:block;font-size:15px;color:var(--mute);margin-top:4px}
+.pillar em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:12px;font-weight:600}
+h2{font:700 clamp(28px,3.4vw,40px)/1.1 "Inter Tight";letter-spacing:-.022em;margin:0}
+.vintro{margin:8px 0 0;color:var(--mute);font-size:18px;max-width:44em}
+.projects{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s6{grid-column:span 6}
+.cat svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pic{background:var(--tile);color:var(--mute)}
+.proj.lead{display:grid;flex-direction:unset;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.lead .txt{display:flex;flex-direction:column;gap:10px}
+.lead h3{font-size:clamp(26px,2.6vw,32px)}
+.pic{border-radius:18px;min-height:220px;display:grid;place-items:center;position:relative}
+.pic svg{width:72px;height:72px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.pic span{position:absolute;left:16px;bottom:12px;font-size:12px;opacity:.8}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:auto;padding-top:8px}
+.st{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--cap);color:var(--mute);white-space:nowrap}
+.st{background:var(--tile)}
+.st.ok{color:var(--ink)}
+.st.ok::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#1f9d55;margin-right:6px;vertical-align:1px}
+:root.dark .st.ok::before{background:#3ecf8e}
+.projects.in{animation:in .18s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.proj{border-radius:22px;padding:clamp(22px,2.6vw,30px);background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 30px -24px rgba(15,27,45,.35);display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .35s}
+.proj:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:var(--lift)}
+.cat{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
+.proj h3{font:700 clamp(21px,2vw,24px)/1.2 "Inter Tight";letter-spacing:-.015em;margin:0}
+.proj p{margin:0;font-size:16px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
+.links a{color:var(--acc);text-decoration:none;font-weight:500}
+.links a::after{content:" ›";font-size:1.15em}
+.links a:hover{text-decoration:underline}
+.ph{color:var(--mute);font-style:italic;font-size:15px}
+footer{color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--acc);text-decoration:none}footer a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.ind,.proj,.projects.in{transition:none;animation:none}}
+@media(max-width:900px){.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3{grid-column:span 1}.s6{grid-column:span 2}.proj.lead{grid-template-columns:minmax(0,1fr)}.pic{min-height:160px}}
+@media(max-width:600px){.projects{grid-template-columns:minmax(0,1fr)}.s2,.s3,.s6{grid-column:span 1}}
+@media(max-width:700px){.pillars{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){nav a{display:none}}
+
+.team{font-size:13.5px;color:var(--mute);border-left:2px solid var(--line);padding-left:10px;margin-top:10px}
+.pic.shot{padding:0;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.pic.shot.dark{background:#111b26}
+.pic.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+img.top{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);margin-bottom:16px;display:block;background:#fff}
+</style>
+</head>
+<body>
+
+
+<div class="band"><div class="wrap">
+<nav><b>Muhammad Ahmed</b><a href="#exploring">Work</a><a href="#research">Research</a><a href="#contact">Contact</a><button class="toggle" id="t" aria-pressed="false">Dark mode</button></nav>
+
+<section class="card">
+<div class="eb">Data scientist · Calgary</div>
+<h1>I turn <span class="mk">messy data</span> into decisions, and <span class="lo">build the tools</span> that act on them.</h1>
+<p class="lede">Master of Data Science and Analytics at the <b>University of Calgary</b>. Previously Lead AI Data Analyst at <b>S&amp;P Global</b>, and co-author of an ACL Findings 2026 paper.</p>
+<div class="btns"><a class="btn" href="#work">View work</a><a class="more" href="#contact">Get in touch</a></div>
+<div class="pillars">
+<div class="pillar"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>Data science</b><span>Forecasting, causal inference and statistics on real operational data.</span><em>Datathon · DATA 602 toolkit</em></div>
+<div class="pillar"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>Research</b><span>A peer-reviewed benchmark of how well LLMs catch contradictions in documents.</span><em>ACL Findings 2026</em></div>
+<div class="pillar"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>AI products</b><span>When something is slow or done by hand, I build the tool that fixes it.</span><em>Budget app · Market brief</em></div>
+</div>
+</section>
+</div></div>
+
+<section class="band" id="work" style="padding-top:clamp(28px,4vw,56px)"><div class="wrap">
+<div class="viewer"><span class="vl" id="vl">Who's viewing?</span>
+<div class="tabs" role="tablist" aria-labelledby="vl" id="tabs"><span class="ind" id="ind" aria-hidden="true"></span></div></div>
+<div class="whead"><h2 id="vtitle"></h2><p class="vintro" id="vintro"></p></div>
+<div class="projects" id="projects" role="tabpanel" aria-labelledby="vl"></div>
+</div></section>
+
+<div class="band" style="padding-top:0"><div class="wrap"><footer id="contact">Muhammad Ahmed · Calgary · <a href="https://github.com/Mahmedkpk">GitHub</a> · <a href="https://aclanthology.org/2026.findings-acl.1675/">ACL paper</a></footer></div></div>
+
+<script>
+{
+const P={
+ datathon:{i:'trend',k:'amber',s:'Write-up coming',ok:0,t:'Heavy-oil production forecast',c:'Forecasting · Energy',d:'DSMLC Datathon 2026: forecasting oil from 2,905 wells across 5M well-days, compared against the standard industry decline method, plus a weekly early warning for pump failures.',l:''},
+ toolkit:{i:'sigma',k:'blue',s:'Live',ok:1,t:'DATA 602 Stats Toolkit',c:'Statistics · R',d:'Statistics class felt like guesswork, so I built a "which test do I use?" guide. Every example’s R output comes from real runs.',l:'<a href="https://mahmedkpk.github.io/Data_602_stats_toolkit/">Live site</a><a href="https://github.com/Mahmedkpk/Data_602_stats_toolkit">Code</a>'},
+ heart:{i:'heart',s:'Team of 4',ok:0,t:'Which tests point to heart disease, and by how much?',c:'Team projects · Statistics · R',d:'A two-part study on 920 patients from four hospitals. First we tested each marker on its own, then built a logistic regression that sizes them together and sorted 84% of unseen patients correctly.',team:'Team projects with Divine Samuel, Joy Umejiego and Sandra Igboanugo.',pic:'img/heart-odds-ratios.jpg',alt:'Slide from the DATA 603 deck: odds ratios for the seven markers',l:'<a href="https://github.com/Mahmedkpk/heart-disease-analysis">Case study</a><a href="https://github.com/Mahmedkpk/heart-disease-analysis/blob/main/603-logistic-regression/slides.pdf">Slides</a>'},
+ tree601:{i:'heart',s:'Team of 3',ok:0,t:'Heart disease decision tree',c:'Team project · Decision tree · Python',d:'Can a few routine tests predict heart disease? Our 4-level tree got 81% of unseen patients right, and chest pain type mattered most.',team:'Team project with Joy Umejiego and Sandra Igboanugo.',img:'img/heart-tree-depth.jpg',alt:'Slide from the DATA 601 deck: tree depth vs accuracy',l:'<a href="https://github.com/Mahmedkpk/heart-disease-analysis/tree/main/601-decision-tree">Case study</a><a href="https://github.com/Mahmedkpk/heart-disease-analysis/blob/main/601-decision-tree/slides.pdf">Slides</a>'},
+ cyclistic:{i:'bike',k:'green',s:'On GitHub',ok:1,t:'Cyclistic bike-share case study',c:'Analytics · R',d:'How 5.7M bike-share rides differ between members and casual riders, end to end in R.',l:'<a href="https://github.com/Mahmedkpk/Google-Data-Capstone-Project">Code</a>'},
+ acl:{i:'doc',k:'blue',s:'Published',ok:1,t:'Finding inconsistencies in documents',c:'Research · NLP',d:'Co-author of a benchmark that tests whether LLMs can find contradictions in documents. ACL Findings 2026.',l:'<a href="https://aclanthology.org/2026.findings-acl.1675/">Paper</a><a href="https://arxiv.org/abs/2512.18601">arXiv</a>'},
+ bench:{i:'phone',k:'green',s:'Write-up coming',ok:0,t:'Budget app with on-device AI',c:'Android · On-device LLMs',d:'I wanted a budget app that reads receipts and bank statements without sending them anywhere, so I built one and tested Gemini Nano, Gemma 4 and Qwen on the phone against GPT.',l:''},
+ brief:{i:'news',k:'amber',s:'In progress',ok:0,t:'Daybreak market brief',c:'Python · Pipelines',d:'Python pulls market data and computes the numbers; an LLM only writes the morning summary around them.',l:''},
+ tree:{i:'net',k:'green',s:'Demo coming',ok:0,t:'Family tree graph',c:'Graph modelling · FastAPI',d:'Every relation, from cousins to in-laws, is worked out from just two kinds of link, with GEDCOM import and a layout that avoids crossing lines.',l:''},
+ transit:{i:'bus',s:'Team of 5',ok:0,t:'Where’s My Bus? Transit Control Room',c:'Team project · Streaming + PostGIS · DATA 604',d:'A classroom app our team built for Topics in Big Data: simulated buses on real Calgary routes, three activities classmates join by QR code, and every answer comes from a PostGIS query.',team:'Team project with Bushra Fatima, Jenny Dang, Jose Garcia and Joy Umejiego.',img:'img/transit-classroom.jpg',alt:'Transit Control Room start screen',l:'<a href="https://github.com/Mahmedkpk/calgary-transit-data">Case study</a><a href="https://transit-classroom.vercel.app/">Live app</a>'},
+ transitds:{i:'bus',s:'Team of 5',ok:0,t:'Where’s My Bus? Streaming transit data',c:'Team project · Data engineering · DATA 604',d:'We captured an hour of Calgary Transit’s live binary feed (2.4M trip-update rows), normalised it from bronze to silver tables in PostGIS, and answered class questions with spatial SQL.',team:'Team project with Bushra Fatima, Jenny Dang, Jose Garcia and Joy Umejiego.',img:'img/transit-pipeline.jpg',alt:'DATA 604 data pipeline diagram',l:'<a href="https://github.com/Mahmedkpk/calgary-transit-data">Case study</a><a href="https://transit-classroom.vercel.app/">Live app</a>'},
+ live:{i:'bus',s:'Live',ok:1,t:'Calgary Transit Live',c:'Real-time map · Open data',d:'Every Calgary bus and CTrain on one map, refreshed from the City’s open real-time feed. Search a route to follow it.',img:'img/transit-live.jpg',alt:'Live map of Calgary Transit vehicles',l:'<a href="https://calgary-transit-live.vercel.app/">Live map</a>'},
+ wx:{i:'spark',s:'Personal build',ok:0,t:'Prairie Weather',c:'Android · Kotlin · Python',d:'A pixel-art Calgary live wallpaper and Windows widget that follows the real sky: sunrise and moon phase calculated offline, live weather, snow that settles and melts, and the aurora when it’s forecast.',pic:'img/prairie-weather.jpg',dark:1,alt:'Prairie Weather wallpaper at golden hour, under the aurora, and in autumn',l:''},
+ sp:{i:'bot',k:'blue',s:'Work',ok:0,t:'LLM agent evaluation at S&P Global',c:'AI evaluation · Work',d:'As Lead AI Data Analyst, analysed 10,000+ question-and-answer sets from a production AI agent to show where it went wrong.',l:''},
+ tools:{i:'spark',k:'amber',s:'Experiments',ok:0,t:'AI workflow experiments',c:'Experiments',d:'Small tools I build to work faster: multi-model orchestration, a reusable skills library and a usage widget.',l:''}
+};
+const I={"trend": `<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>`, "sigma": `<path d="M18 7V4H6l6 8-6 8h12v-3"/>`, "heart": `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>`, "bike": `<circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-3 11.5V14l-3-3 4-3 2 3h2"/>`, "doc": `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><circle cx="11.5" cy="14.5" r="2.5"/><path d="M13.3 16.3 15 18"/>`, "phone": `<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>`, "news": `<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/>`, "net": `<rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/>`, "bus": `<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>`, "bot": `<rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 15v2"/><path d="M16 15v2"/>`, "spark": `<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/>`};
+const V={
+ exploring:{t:'Just exploring',h:'What I’m building',intro:'Things I’ve built because a problem bugged me. Some are polished, some are experiments.',p:['wx','transit','live','bench','brief','tree','toolkit','tools'],sz:['s2','s2','s2','s3','s3','s3','s3']},
+ ds:{t:'Data science',h:'Data science projects',intro:'Core data science: statistical modelling, forecasting, data engineering and analysis on real datasets. Team projects name everyone involved.',p:['heart','tree601','transitds','datathon','toolkit','cyclistic'],sz:['s3','s3','s2','s2','s2']},
+ research:{t:'Research',h:'Research',intro:'Research and evaluation: a peer-reviewed paper and a benchmark of on-device language models.',p:['acl','bench','sp']},
+ recruiter:{t:'Recruiter',h:'Highlights',intro:'The short version: one paper, one datathon, one shipped app, and AI evaluation work at S&P Global.',p:['acl','datathon','bench','sp']}
+};
+const $=id=>document.getElementById(id);
+const keys=Object.keys(V),tabs=$('tabs'),ind=$('ind');
+tabs.insertAdjacentHTML('beforeend',keys.map(k=>`<button class="tab" role="tab" id="tab-${k}" data-v="${k}" aria-selected="false" tabindex="-1">${V[k].t}</button>`).join(''));
+let cur='';
+const place=()=>{const b=$('tab-'+cur);if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`};
+const show=(k,focus)=>{if(!V[k])k='exploring';const first=!cur;cur=k;const v=V[k];
+ tabs.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.v===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ const b=$('tab-'+k);if(focus)b.focus();
+ if(first){ind.style.transition='none';place();ind.offsetWidth;ind.style.transition=''}else place();
+ b.scrollIntoView({block:'nearest',inline:'nearest'});
+ $('vtitle').textContent=v.h;$('vintro').textContent=v.intro;
+ const g=$('projects');g.classList.remove('in');g.offsetWidth;g.classList.add('in');
+ const rest=v.p.length-1,sp=i=>{if(v.sz)return v.sz[i];if(rest===1)return 's6';const full=rest-rest%3,r=rest%3;if(r===0)return 's2';if(rest===2||rest===4)return 's3';return i<full?'s2':'s3'};
+ const icon=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[p.i]}</svg>`;
+ const team=p=>p.team?`<p class="team">${p.team}</p>`:'';
+ const top=p=>p.img?`<img class="top" src="${p.img}" alt="${p.alt}" loading="lazy">`:'';
+ const pic=p=>p.pic?`<div class="pic shot${p.dark?' dark':''}"><img src="${p.pic}" alt="${p.alt}"></div>`:`<div class="pic"><svg viewBox="0 0 24 24">${I[p.i]}</svg></div>`;
+ const foot=p=>`<div class="foot">${p.l?`<div class="links">${p.l}</div>`:'<span></span>'}<span class="st${p.ok?' ok':''}">${p.s}</span></div>`;
+ g.innerHTML=v.p.map((id,i)=>{const p=P[id];if(i===0)return `<article class="proj lead s6"><div class="txt"><div class="cat">${icon(p)}${p.c}</div><h3>${p.t}</h3><p>${p.d}</p>${team(p)}${foot(p)}</div>${pic(p)}</article>`;
+ return `<article class="proj ${sp(i-1)}">${top(p)}<div class="cat">${icon(p)}${p.c}</div><h3>${p.t}</h3><p>${p.d}</p>${team(p)}${foot(p)}</article>`}).join('');
+ try{history.replaceState(null,'','#'+k)}catch(e){}};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(b.dataset.v)});
+tabs.addEventListener('keydown',e=>{const i=keys.indexOf(cur);if(e.key==='ArrowRight'){e.preventDefault();show(keys[(i+1)%keys.length],1)}if(e.key==='ArrowLeft'){e.preventDefault();show(keys[(i-1+keys.length)%keys.length],1)}});
+const ro=new ResizeObserver(place);ro.observe(tabs);
+show(location.hash.slice(1));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]){show(h);$('work').scrollIntoView({behavior:'smooth'})}});
+if(document.fonts)document.fonts.ready.then(place);
+const r=document.documentElement,tb=$('t');
+const dark=d=>{r.classList.toggle('dark',d);tb.setAttribute('aria-pressed',d);tb.textContent=d?'Light mode':'Dark mode'};
+dark(r.dataset.theme==='dark');tb.addEventListener('click',()=>dark(!r.classList.contains('dark')));
+}
+</script>
+</body>
+</html>
