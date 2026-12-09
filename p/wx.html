@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prairie Weather · Muhammad Ahmed</title>
+<meta name="description" content="A pixel-art Calgary live wallpaper that follows the real sky: sunrise and moon phase calculated on the phone, live weather, snow that settles and melts, and the aurora when it’s forecast.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#exploring">Muhammad Ahmed</a><a class="back" id="back" data-v="exploring" href="../index.html#exploring">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z"/></svg>Android · Kotlin · Python</div>
+<h1>Prairie Weather</h1>
+<p class="lede">A pixel-art Calgary live wallpaper that follows the real sky: sunrise and moon phase calculated on the phone, live weather, snow that settles and melts, and the aurora when it’s forecast.</p>
+<div class="meta"><span class="st">Personal build</span></div></div>
+<figure class="hero tall"><img src="../img/p/wx/golden-hour.jpg" alt="Prairie Weather: Calgary skyline at golden hour, in 16-bit pixel art" width="510" height="912"></figure>
+</header>
+<div class="facts"><div class="fact"><b>0.10.5</b><span>current personal-use build</span></div><div class="fact"><b>270 × 480</b><span>pixel grid the artwork is drawn on</span></div><div class="fact"><b>3</b><span>power modes: Eco, Balanced and Static</span></div><div class="fact"><b>2</b><span>apps: the Android wallpaper and a Windows widget</span></div></div>
+<article>
+<h2>The idea</h2>
+<p>Weather apps tell you the forecast. I wanted a phone background that simply <strong>looks like outside</strong>: the Calgary skyline from the Bow River, lit by the real time of day, under the real weather, in the real season. No numbers on the wallpaper. Time, temperature and forecasts are inputs that drive what you see.</p><figure class="f wide"><div class="phones"><figure class="f"><div class="im"><img src="../img/p/wx/golden-hour.jpg" alt="Golden hour" width="510" height="912" loading="lazy"></div><figcaption>Golden hour</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/aurora.jpg" alt="Aurora, from the NOAA forecast" width="510" height="912" loading="lazy"></div><figcaption>Aurora, from the NOAA forecast</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/winter-snow.jpg" alt="Falling snow" width="510" height="912" loading="lazy"></div><figcaption>Falling snow</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/rain.jpg" alt="Rain" width="510" height="912" loading="lazy"></div><figcaption>Rain</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/autumn.jpg" alt="Autumn colours" width="510" height="912" loading="lazy"></div><figcaption>Autumn colours</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/midnight-storm.jpg" alt="Midnight thunderstorm" width="510" height="912" loading="lazy"></div><figcaption>Midnight thunderstorm</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/rowboat.jpg" alt="The rowboat, in calm weather" width="510" height="912" loading="lazy"></div><figcaption>The rowboat, in calm weather</figcaption></figure></div></figure><h2>The execution</h2>
+<p>The app is built as a small pipeline: <strong>city, time and weather → environmental state → scene layers → wallpaper</strong>.</p>
+<ol>
+<li><strong>Inputs.</strong> The city supplies its location, time zone and art pack. Local weather comes from Open-Meteo when sync is on. The Sun and Moon are calculated on the phone, so the sky works offline. Settled snow is stored separately from the flakes currently falling, so it builds up and melts over days.</li>
+<li><strong>Environmental state.</strong> The engine turns those inputs into light, visibility, cloud cover, wind and precipitation, and decides which effects are allowed. At sunset the same scene gains a warm horizon, darker ground and brighter windows.</li>
+<li><strong>Scene layers.</strong> The compositor places the Sun and Moon, draws scenery and overlays, and adds reflections, weather and small moving actors. Water masks keep ripples and glints off the riverbank.</li>
+<li><strong>Wallpaper.</strong> Android shows the result. The composed background is reused between meaningful changes, and drawing stops when the wallpaper is hidden.</li>
+</ol>
+<h3>Engine and city pack are separate</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared engine</td>
+<td>Weather interpretation, snow build-up and melt, sun and moon maths, seasons, which effects are allowed, battery behaviour</td>
+</tr>
+<tr>
+<td>City pack</td>
+<td>Skyline, terrain, water, palette, camera, and masks for open water and snow-covered ground</td>
+</tr>
+<tr>
+<td>Shared artwork</td>
+<td>Clouds, Sun and Moon textures, rain and snow sprites reused across cities</td>
+</tr>
+</tbody>
+</table></div>
+<p>So a new city is new art plus the same rules, not a new app.</p>
+<h3>Details that make it feel real</h3>
+<ul>
+<li><strong>Two sky modes.</strong> Immersive sweeps the Sun and Moon across the view at their real rise and set times. Astronomical shows their true positions through a west-facing camera.</li>
+<li><strong>Art direction.</strong> A 270 × 480 grid, 4 to 6 shades per material and a five-bit-per-channel palette, scaled up with nearest-neighbour sampling so pixels stay crisp.</li>
+<li><strong>Battery.</strong> Eco, Balanced and Static modes; Android Battery Saver switches to Static. A built-in battery log compares modes on the device.</li>
+<li><strong>Testing.</strong> A Test scene in the app sets any date, time and weather side by side, which is how the screens on this page were captured.</li>
+</ul><figure class="f"><div class="row keep" style="--n:2"><figure class="f"><div class="im"><img src="../img/p/wx/testscene.jpg" alt="The in-app Test scene: pick a date, time and weather, tap the water for a ripple." width="540" height="1170" loading="lazy"></div><figcaption>The in-app Test scene: pick a date, time and weather, tap the water for a ripple.</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wx/android-preview.jpg" alt="The wallpaper behind the home screen." width="540" height="1170" loading="lazy"></div><figcaption>The wallpaper behind the home screen.</figcaption></figure></div></figure><h2>The Windows widget</h2>
+<p>A desktop version in Python shows the same scene on Windows and served as the visual reference while the Android app was built.</p>
+<p><strong>Stack:</strong> Kotlin and Android live wallpaper APIs, Open-Meteo, NOAA aurora forecast; Python for the Windows widget.</p>
+</article>
+<div class="next"><span>Next project: <a href="live.html">Calgary Transit Live</a></span><a href="../index.html#exploring">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

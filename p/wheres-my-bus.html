@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where’s My Bus? Streaming and spatial data in Calgary Transit · Muhammad Ahmed</title>
+<meta name="description" content="We taught our class how streaming data and spatial data work together, using Calgary Transit’s live open data: an hour of the real-time feed turned into linked PostGIS tables, and a classroom app where every answer comes from a spatial query.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#ds">Muhammad Ahmed</a><a class="back" id="back" data-v="ds exploring" href="../index.html#ds">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>Team project · Streaming + spatial data · DATA 604</div>
+<h1>Where’s My Bus? Streaming and spatial data in Calgary Transit</h1>
+<p class="lede">We taught our class how streaming data and spatial data work together, using Calgary Transit’s live open data: an hour of the real-time feed turned into linked PostGIS tables, and a classroom app where every answer comes from a spatial query.</p><p class="team">Team project with Bushra Fatima, Jenny Dang, Jose Garcia and Joy Umejiego. DATA 604, Topics in Big Data, University of Calgary, Fall 2026.</p>
+<div class="meta"><a class="btn" href="https://transit-classroom.vercel.app/">Open the classroom app</a><a class="more" href="https://github.com/Mahmedkpk/calgary-transit-data">Data and slides on GitHub</a><span class="st">Team of 5</span></div></div>
+<figure class="hero"><img src="../img/p/wheres-my-bus/s01.jpg" alt="Title slide: Tracking Calgary Transit buses in real time" width="1600" height="900"></figure>
+</header>
+<div class="facts"><div class="fact"><b>2.4M</b><span>trip-update rows from one hour of the live feed</span></div><div class="fact"><b>75 / 120</b><span>snapshots stored; the rest failed to parse, in bursts</span></div><div class="fact"><b>5</b><span>PostGIS functions answer the class questions</span></div><div class="fact"><b>3</b><span>classroom activities, joined by QR code</span></div></div>
+<article>
+<h2>The brief</h2>
+<p>Calgary Transit publishes where every bus is, every 30 seconds, as open data. Our job for DATA 604 was to teach the class a big-data topic, so we picked one everyone has felt at a bus stop: <strong>where is my bus, really?</strong> Answering that needs two kinds of data at once. Streaming data says what is happening now. Spatial data says where it is happening, and what that location means.</p>
+<h2>The data</h2>
+<p>The City publishes three GTFS-Realtime feeds (vehicle positions, trip updates and service alerts) as compact protobuf binary, plus a static timetable of routes, stops, shapes and trips. We polled the live feeds for one hour on 31 October 2026.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What we captured</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snapshots attempted</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td>Snapshots stored</td>
+<td style="text-align: right;">75 (62.5%)</td>
+</tr>
+<tr>
+<td>Failed with a corrupt-feed parse error, in bursts</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>Vehicle position rows</td>
+<td style="text-align: right;">21,536</td>
+</tr>
+<tr>
+<td>Trip update rows</td>
+<td style="text-align: right;">2,421,584</td>
+</tr>
+<tr>
+<td>Alert rows</td>
+<td style="text-align: right;">8,625</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row carries a <code>snapshot_batch_id</code>, so the three tables line up on the same 30-second snapshot.</p>
+<h2>From binary feed to tables</h2><figure class="f wide"><div class="im"><img src="../img/p/wheres-my-bus/pipeline.jpg" alt="The pipeline: poll the three feeds, decode the protobuf, flatten nested records, store in Supabase Postgres with PostGIS, and answer questions with SQL functions." width="1600" height="904" loading="lazy"></div><figcaption>The pipeline: poll the three feeds, decode the protobuf, flatten nested records, store in Supabase Postgres with PostGIS, and answer questions with SQL functions.</figcaption></figure><ol>
+<li><strong>Ingest.</strong> Poll the three feeds and decode the protobuf.</li>
+<li><strong>Flatten.</strong> One nested trip update holds a list of stops. We exploded it into one row per stop, so <code>trip_id</code> repeats on every row and joins cleanly to the other tables.</li>
+<li><strong>Store.</strong> Supabase Postgres with PostGIS: the static timetable, the live vehicle positions, and classroom tables for sessions and answers. Distances are in metres, using a Calgary map projection.</li>
+<li><strong>Answer.</strong> Five PostGIS functions: which bus reaches a stop first, whether a GPS ping can be trusted, which route a trail of pings is on, which routes pass near a point, and which live buses are near a stop.</li>
+</ol><figure class="f wide"><div class="row" style="--n:2"><figure class="f"><div class="im"><img src="../img/p/wheres-my-bus/medallion.jpg" alt="Medallion view. Bronze is the raw feed as received, silver is cleaned and linked tables, gold is spatial answers computed on demand." width="1600" height="970" loading="lazy"></div><figcaption>Medallion view. Bronze is the raw feed as received, silver is cleaned and linked tables, gold is spatial answers computed on demand.</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wheres-my-bus/relations.jpg" alt="How the tables connect: the live tables join to the timetable on trip, route and stop." width="1600" height="869" loading="lazy"></div><figcaption>How the tables connect: the live tables join to the timetable on trip, route and stop.</figcaption></figure></div></figure><h2>The classroom app</h2>
+<p>Classmates joined from their phones by QR code and played three activities, each answered by a live PostGIS query.</p>
+<ul>
+<li><strong>Catch That Bus!</strong> Guess which bus reaches a stop first, as route shapes and live delays are revealed.</li>
+<li><strong>The Ghost Bus.</strong> Spot which buses have stale or misplaced data.</li>
+<li><strong>Lost in the GPS.</strong> Work out which route a bus is on as more pings arrive.</li>
+</ul><figure class="f"><div class="row keep" style="--n:2"><figure class="f"><div class="im"><img src="../img/p/wheres-my-bus/app.jpg" alt="Transit Control Room, the classroom app: the presenter runs it, the class joins by QR code." width="1003" height="1204" loading="lazy"></div><figcaption>Transit Control Room, the classroom app: the presenter runs it, the class joins by QR code.</figcaption></figure><figure class="f"><div class="im"><img src="../img/p/wheres-my-bus/live.jpg" alt="The same open feed, live: Calgary Transit Live plots every reporting bus and refreshes every 15 seconds." width="1003" height="1204" loading="lazy"></div><figcaption>The same open feed, live: Calgary Transit Live plots every reporting bus and refreshes every 15 seconds.</figcaption></figure></div></figure><h2>What the class took away</h2>
+<ul>
+<li>GPS alone can’t predict arrivals. Distance has to be measured along the route, not in a straight line.</li>
+<li>Streaming data is imperfect: missing, late or out of order. Freshness checks and spatial validation matter.</li>
+<li>One GPS point is ambiguous. A stream of points reveals the route.</li>
+</ul>
+<h2>From the presentation</h2><section class="deck" aria-label="Slides"><div class="dhead"><span></span><button class="dbtn pv" aria-label="Previous slide">‹</button><button class="dbtn nx" aria-label="Next slide">›</button></div><div class="track"><figure class="slide"><div class="im"><img src="../img/p/wheres-my-bus/s07.jpg" alt="Finding the bus: a GPS point, map matching, then arrival time along the route." width="1067" height="601" loading="lazy"></div><figcaption>Finding the bus: a GPS point, map matching, then arrival time along the route.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/wheres-my-bus/s11.jpg" alt="How streaming data flows from producer to broker to consumer." width="1600" height="900" loading="lazy"></div><figcaption>How streaming data flows from producer to broker to consumer.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/wheres-my-bus/s13.jpg" alt="From binary feed to tables: bronze keeps the feed as received, silver makes it relational." width="1600" height="900" loading="lazy"></div><figcaption>From binary feed to tables: bronze keeps the feed as received, silver makes it relational.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/wheres-my-bus/s14.jpg" alt="One nested record becomes many rows." width="1600" height="900" loading="lazy"></div><figcaption>One nested record becomes many rows.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/wheres-my-bus/s16.jpg" alt="What we captured in one hour." width="1600" height="900" loading="lazy"></div><figcaption>What we captured in one hour.</figcaption></figure></div></section><p><strong>Stack:</strong> Python, protobuf (GTFS-Realtime), Supabase Postgres + PostGIS, SQL.</p><div class="note">Contains information licensed under the Open Government Licence – City of Calgary. The app’s source code is private; the data story, diagrams and slides are public on <a href="https://github.com/Mahmedkpk/calgary-transit-data">GitHub</a>.</div>
+</article>
+<div class="next"><span>Next project: <a href="heart.html">Which tests point to heart disease, and by how much?</a></span><a href="../index.html#ds">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

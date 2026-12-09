@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heavy-oil production forecast and well attention list · Muhammad Ahmed</title>
+<meta name="description" content="Two tools for Strathcona’s 2,905 heavy-oil wells: a monthly machine-learning forecast of next year’s oil, tested against the industry’s 1945 decline-curve method on months it never saw, and a weekly list of wells to act on before a pump fails.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#ds">Muhammad Ahmed</a><a class="back" id="back" data-v="ds" href="../index.html#ds">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Forecasting · Energy · DSMLC Datathon 2026</div>
+<h1>Heavy-oil production forecast and well attention list</h1>
+<p class="lede">Two tools for Strathcona’s 2,905 heavy-oil wells: a monthly machine-learning forecast of next year’s oil, tested against the industry’s 1945 decline-curve method on months it never saw, and a weekly list of wells to act on before a pump fails.</p>
+<div class="meta"><span class="st">Solo entry</span></div></div>
+<figure class="hero"><img src="../img/p/datathon/s01.jpg" alt="Title slide: Evergreen Production Forecast" width="1067" height="600"></figure>
+</header>
+<div class="facts"><div class="fact"><b>32% vs 40%</b><span>monthly error per well: LightGBM vs Arps decline curves</span></div><div class="fact"><b>1.0% vs 3.1%</b><span>error on the fleet’s 12-month total</span></div><div class="fact"><b>−18%</b><span>oil from today’s wells next year, vs the last 12 months</span></div><div class="fact"><b>< 1 min</b><span>to re-forecast every well, retraining included</span></div></div>
+<article>
+<h2>The brief</h2>
+<p>DSMLC Datathon 2026, Strathcona Resources case (Chirality Research × Canary Labs), theme: optimization. Every budget, drilling plan and production target starts with one number: how much oil the wells you already have will make next year. Most of the industry still gets it from <strong>Arps decline curves</strong>, a method from 1945, fitted by hand once or twice a year.</p>
+<p>Strathcona’s fleet oil peaked in 2024 and has fallen since early 2025 with about the same number of wells producing. So two questions matter: how big will the drop be, and which wells are dropping faster than they should?</p><figure class="f"><div class="im"><img src="../img/p/datathon/well.jpg" alt="How a heavy-oil well works: a pump at the bottom, turned from the surface by a string of steel rods." width="1600" height="1307" loading="lazy"></div><figcaption>How a heavy-oil well works: a pump at the bottom, turned from the surface by a string of steel rods.</figcaption></figure><h2>Part 1: Evergreen Production Forecast</h2>
+<h3>How I built it</h3>
+<p>Three forecasts, tested the way they would really be used:</p>
+<ul>
+<li><strong>Flat:</strong> assume each well keeps producing at its last 3 months’ level.</li>
+<li><strong>Arps decline curve:</strong> the industry standard, one curve per well, refitted after every workover.</li>
+<li><strong>Machine learning:</strong> one LightGBM model for all wells, learning how a well’s rate tends to move from its own recent history.</li>
+</ul>
+<p>From every month since January 2022, each method forecast 12 months ahead using only data known at that time. Settings were chosen on 2024 only, and the test on January 2025 to September 2026 was scored once.</p>
+<h3>What I found</h3>
+<ol>
+<li><strong>Machine learning beats the decline curve.</strong> It misses monthly oil per producing day by 32%, against 40% for Arps and 41% for flat.</li>
+<li><strong>The fleet total is where it shines.</strong> Summed across wells, the 12-month forecast was off by 1.0% on average, against 3.1% for Arps and 19.3% for flat. Arps gets close on the total only because its large misses on single wells cancel out.</li>
+<li><strong>Next year:</strong> today’s 922 producing wells will make about 933,700 m³, 18% less than the same wells made in the last 12 months. That is the gap new wells, workovers and reactivations have to fill. A decline-curve plan would put it about 70,000 m³ higher.</li>
+<li><strong>A shortfall is lost oil, not a breakdown alarm.</strong> About 96 wells a month come in at least 26% below their own forecast. I expected them to need repairs more often, but they don’t: 16% had a repair the next month, the same as all wells. The right response is an engineering review, not a rig.</li>
+<li><strong>Simple beats complicated.</strong> Twelve inputs, all about the well’s own recent oil and water, did as well as 48.</li>
+</ol><section class="deck" aria-label="Slides"><div class="dhead"><span></span><button class="dbtn pv" aria-label="Previous slide">‹</button><button class="dbtn nx" aria-label="Next slide">›</button></div><div class="track"><figure class="slide"><div class="im"><img src="../img/p/datathon/s02.jpg" alt="The problem: oil is falling, and plans still lean on a curve from 1945." width="1067" height="600" loading="lazy"></div><figcaption>The problem: oil is falling, and plans still lean on a curve from 1945.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/datathon/s06.jpg" alt="How I built it: three forecasts, tested the way they’d really be used." width="1067" height="600" loading="lazy"></div><figcaption>How I built it: three forecasts, tested the way they’d really be used.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/datathon/s07.jpg" alt="Result 1: machine learning beats the decline curve, per well and for the fleet." width="1067" height="600" loading="lazy"></div><figcaption>Result 1: machine learning beats the decline curve, per well and for the fleet.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/datathon/s09.jpg" alt="Result 2: today’s wells will make 18% less oil next year." width="1067" height="600" loading="lazy"></div><figcaption>Result 2: today’s wells will make 18% less oil next year.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/datathon/s10.jpg" alt="Result 3: a shortfall is lost oil, not a sign of broken equipment." width="1067" height="600" loading="lazy"></div><figcaption>Result 3: a shortfall is lost oil, not a sign of broken equipment.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/datathon/s11.jpg" alt="The product: what the planner and the engineer see each month (made-up wells)." width="1067" height="600" loading="lazy"></div><figcaption>The product: what the planner and the engineer see each month (made-up wells).</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/datathon/s12.jpg" alt="Business impact: a better plan every month, and cheap to run." width="1067" height="600" loading="lazy"></div><figcaption>Business impact: a better plan every month, and cheap to run.</figcaption></figure></div></section><figure class="f"><div class="im"><img src="../img/p/datathon/dash.jpg" alt="The dashboard, shown with made-up wells: fleet outlook, wells below forecast, one-well view and the test results." width="1600" height="1067" loading="lazy"></div><figcaption>The dashboard, shown with made-up wells: fleet outlook, wells below forecast, one-well view and the test results.</figcaption></figure><h2>Part 2: Well Attention List</h2>
+<p><strong>Which producing wells should Strathcona act on each week, and which action cuts the most repair cost?</strong></p>
+<p>The oil is thick like cold honey, so every well has a pump at the bottom: a steel corkscrew turning in a rubber sleeve, spun from the surface by a long string of steel rods. Fixing those pumps costs about C$31M a year, and wells waiting for repairs lose about C$9M of oil a year. Three things break: the rods snap (most repairs, fixed in about a day), the pump’s rubber wears out (needs a big service rig), or the pipe springs a hole.</p>
+<p>The list looks for two kinds of trouble:</p>
+<ol>
+<li><strong>Pumps wearing out.</strong> A wearing pump moves less fluid for the same effort, and it slides for weeks before it dies. Each week the list flags the 10 wells that look most like that.</li>
+<li><strong>Wells that keep breaking rods.</strong> Rod breaks give no warning in daily data: the readings the week before look like any normal week. But they keep happening to the same wells, mostly horizontal and very wet ones. So once a year the list ranks the wells that will cost the most in rod breaks.</li>
+</ol>
+<h3>What I found</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pump-wear warning (LightGBM, time split)</td>
+<td>AUC 0.736 on 2025–26; held up in 2023, 2024 and 2025–26</td>
+</tr>
+<tr>
+<td>Of the 10 wells flagged each week</td>
+<td>19% need a pump job within 30 days, 7.8× the base rate, with a median 18 days’ warning</td>
+</tr>
+<tr>
+<td>Chronic rod wells (Poisson ranking)</td>
+<td>Top 10% of wells carry 27% of rod repair cost; horizontal wells break rods 4.3× as often</td>
+</tr>
+<tr>
+<td>A brand-new rod string</td>
+<td>Looks like 44% fewer breaks before vs after; against matched wells with a routine repair, about 13% and not significant</td>
+</tr>
+<tr>
+<td>Slowing pumps down</td>
+<td>Costs about 3× more in oil than it saves</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rigour point I’m proudest of: on the same model, a random train/test split would have reported AUC 0.85 against 0.76 on an honest time split. Published pump studies that split at random overstate their accuracy this way.</p>
+<h3>Validation</h3>
+<ul>
+<li>Train 2021–2024, test 2025 to October 2026, with a 30-day gap so training labels can’t see test-period repairs.</li>
+<li>Settings tuned on 2024 only; the test period scored once. Predicted and actual weekly rates matched (2.6% vs 2.5%).</li>
+<li>The new-string and pump-speed findings use matched comparisons with placebo checks. They are observational, so field pilots are the next step.</li>
+</ul><p><strong>Stack:</strong> Python, LightGBM, Poisson and survival models, Databricks, Streamlit.</p><div class="note"><b>About the data.</b> The well data belongs to Strathcona Resources and was provided for the competition only, so it is not published here. The dashboard shown uses made-up wells. Oil is valued at C$345/m³ as a proxy. Results are as presented in the competition.</div>
+</article>
+<div class="next"><span>Next project: <a href="financial-companion.html">Financial Companion</a></span><a href="../index.html#ds">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

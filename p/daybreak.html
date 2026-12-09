@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daybreak market brief · Muhammad Ahmed</title>
+<meta name="description" content="A morning crypto brief where Python pulls the market data and computes every number, and a language model only writes the summary around those facts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#exploring">Muhammad Ahmed</a><a class="back" id="back" data-v="exploring" href="../index.html#exploring">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph solo">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg>Python · Pipelines</div>
+<h1>Daybreak market brief</h1>
+<p class="lede">A morning crypto brief where Python pulls the market data and computes every number, and a language model only writes the summary around those facts.</p>
+<div class="meta"><span class="st">In progress</span></div></div>
+
+</header>
+
+<article>
+<h2>The idea</h2>
+<p>Market commentary mixes numbers and opinions until you can’t tell which is which. Daybreak keeps them apart: <strong>numbers from code, judgement from the model.</strong></p>
+<h2>How it works</h2>
+<ol>
+<li><strong>Fetch.</strong> A Python pipeline pulls daily and 4-hour price candles for BTC, ETH and BNB, plus context such as funding rates, open interest and scheduled events.</li>
+<li><strong>Compute.</strong> It calculates indicators (EMA 20, 50 and 200 among them) and writes them as atomic facts: “EMA20 is above EMA50”, not “bullish”.</li>
+<li><strong>Filter.</strong> Duplicates are removed, news is filtered to the assets that matter and ranked, and counts are capped, all in code.</li>
+<li><strong>Hand off.</strong> Everything goes into one <code>bundle.json</code>. A scheduled step reads it and writes a two-tab morning brief: a market read for everyone, and a read on the assets I follow.</li>
+</ol>
+<h2>Rules it follows</h2>
+<ul>
+<li><strong>Facts, not verdicts.</strong> The pipeline never says buy, sell or hold, and never predicts.</li>
+<li><strong>Decision support, not trading.</strong> No orders, no positions, no advice phrasing.</li>
+<li><strong>One source of truth.</strong> A single config file defines every setting; the settings page only overrides values it already holds.</li>
+<li><strong>Local and cloud run the same code.</strong> It runs on my PC today, and the same pipeline can run on a schedule in GitHub Actions by switching on a dormant workflow.</li>
+</ul>
+<h2>Status</h2>
+<p>The data pipeline, indicators and facts are built and saving timestamped runs. The context layer, the settings page and the scheduled cloud run are the next pieces.</p>
+<p><strong>Stack:</strong> Python, ccxt, pandas, GitHub Actions.</p>
+</article>
+<div class="next"><span>Next project: <a href="site.html">This website</a></span><a href="../index.html#exploring">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

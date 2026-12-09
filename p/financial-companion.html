@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Companion · Muhammad Ahmed</title>
+<meta name="description" content="A private budget app where receipts, statements and spoken expenses land in one review queue, and nothing counts until I confirm it. Before trusting a model with money, I tested what a phone can actually read.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#exploring">Muhammad Ahmed</a><a class="back" id="back" data-v="exploring research" href="../index.html#exploring">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Android · On-device ML · Benchmarking</div>
+<h1>Financial Companion</h1>
+<p class="lede">A private budget app where receipts, statements and spoken expenses land in one review queue, and nothing counts until I confirm it. Before trusting a model with money, I tested what a phone can actually read.</p>
+<div class="meta"><span class="st">Concept</span></div></div>
+<figure class="hero tall"><img src="../img/p/financial-companion/home.jpg" alt="Financial Companion home screen design: spent this month against the plan, items that need review, and a weekly question. Sample data." width="718" height="1592"></figure>
+</header>
+<div class="facts"><div class="fact"><b>515 / 515</b><span>statement rows recovered by a plain PDF parser</span></div><div class="fact"><b>0 invented</b><span>fields from the best on-phone model on receipts</span></div><div class="fact"><b>10</b><span>tables in the planned on-device database</span></div><div class="fact"><b>1</b><span>record every total reads: confirmed expenses</span></div></div>
+<article>
+<h2>The idea</h2>
+<p>My spending is split across Canadian and Pakistani accounts, cards and cash. Bank apps each show one account, receipts carry the detail statements leave out, and cash leaves no trace at all. I wanted one honest answer to <strong>“where did my money go?”</strong>, with the evidence behind every number, without sending my statements to anyone.</p>
+<h2>Version 1: can a phone read money documents?</h2>
+<p>Before building the app I tested the risky part. The test set was a frozen set of my own receipts and statements with hand-checked reference values. Every reader was scored field by field (correct, wrong, missing, invented) and then on financial checks: do the items add up to the total, and does the statement balance?</p>
+<p><strong>Receipts on a Galaxy S26 Ultra</strong> (6 receipts):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Reader</th>
+<th style="text-align: right;">Exact receipts</th>
+<th style="text-align: right;">Correct fields</th>
+<th style="text-align: right;">Invented fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini Nano (on-device)</td>
+<td style="text-align: right;">0 / 6</td>
+<td style="text-align: right;">165</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>Gemma 4 E4B (on-device, GPU)</td>
+<td style="text-align: right;">3 / 6</td>
+<td style="text-align: right;">187</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Gemma 4 E2B (on-device, GPU)</td>
+<td style="text-align: right;">2 / 6</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Statements were harder.</strong> Gemini Nano returned nothing usable on any of the three. Gemma 4 E4B read every row of one statement, but the balance check still failed, and a longer statement ran the phone out of memory. A smaller model got amounts and dates right while getting debit or credit direction wrong, which is enough to break the ledger.</p>
+<p><strong>The plain answer won.</strong> A rule-based PDF parser recovered all 515 known transaction rows and balanced every closed statement cycle in about a second per document. On the phone, PDFBox kept all 605 checked amounts. A larger model on a laptop still failed the financial checks on native statements, even when fed clean layout text.</p>
+<p>What I took from it:</p>
+<ul>
+<li>Getting the amount right is not enough. Direction, account and period must be checked separately.</li>
+<li>Count invented fields, not just accuracy. A reader that adds items that aren’t there is worse than one that leaves a gap.</li>
+<li>Use the cheapest reliable method first: a parser for statements, on-device text recognition plus a model for receipts, and a person to confirm.</li>
+<li>Memory, heat and backgrounding decide what is usable on a phone, as much as accuracy does.</li>
+</ul><figure class="f"><div class="im"><img src="../img/p/financial-companion/v1.jpg" alt="The first concept screen: everyday spending and spending by group. Sample data." width="1100" height="619" loading="lazy"></div><figcaption>The first concept screen: everyday spending and spending by group. Sample data.</figcaption></figure><h2>Version 2: trust over automation</h2>
+<p>The benchmark changed the design. Instead of an app that reads everything and hopes, version 2 treats every capture as a <strong>draft</strong> until I confirm it, so the automatic reading can later be measured against a record I know is right.</p>
+<p>Spending arrives three ways, and all three land in one review queue:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>What comes in</th>
+<th>What I confirm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Receipt</td>
+<td>A camera scan at the till</td>
+<td>Merchant, date, total, category</td>
+</tr>
+<tr>
+<td>Statement</td>
+<td>A bank PDF, monthly, one per account</td>
+<td>The imported charges, and any overlaps</td>
+</tr>
+<tr>
+<td>Voice or typed</td>
+<td>“lunch downtown, eighteen”</td>
+<td>Amount and category</td>
+</tr>
+</tbody>
+</table></div>
+<p>One purchase can show up three times: receipt, statement line and voice note. The app proposes a match, I accept or reject it, and the purchase is counted once with its evidence attached.</p><figure class="f wide"><div class="im dk"><img src="../img/p/financial-companion/flow.jpg" alt="Flow of events: capture, match and confirm, then the confirmed ledger that every screen reads." width="2000" height="733" loading="lazy"></div><figcaption>Flow of events: capture, match and confirm, then the confirmed ledger that every screen reads.</figcaption></figure><h3>The data model</h3>
+<p>Ten tables. Receipts, statement lines and voice notes are <strong>sources</strong>; each links to the one Expense it confirmed, and an empty link means it is still a draft. Expense is the only table any total reads, so nothing is double-counted. A Match table records every proposed pairing and what I decided. A monthly plan and a weekly check-in (coffee is the first topic) sit on top of the ledger.</p><figure class="f wide"><div class="im dk"><img src="../img/p/financial-companion/er.jpg" alt="Relationship diagram: source tables on the left stay drafts until confirmed; the ledger on the right is the only record totals read." width="2000" height="1122" loading="lazy"></div><figcaption>Relationship diagram: source tables on the left stay drafts until confirmed; the ledger on the right is the only record totals read.</figcaption></figure><h3>The home screen</h3>
+<p>The home screen answers three questions: how much have I spent against the plan, what needs me, and one small question about a habit this week. Everything else lives in Activity, Review and Trends.</p>
+<h2>Status</h2>
+<p>Concept and feasibility stage. The capture flow, data model and matching rules are designed, the reading benchmark is done, and the Android build is in progress. The next milestone is one real month: how many items needed a correction, and how long the month took to close.</p>
+<p><strong>Stack:</strong> Kotlin, Jetpack Compose, Room/SQLite, ML Kit text recognition, LiteRT-LM (Gemma 4), Gemini Nano, PDFBox; Python (pdfplumber, PyMuPDF, Poppler) for the reference parsers and scoring.</p><div class="note">Screens and figures on this page use sample data. The benchmark ran on private documents, which are not published.</div>
+</article>
+<div class="next"><span>Next project: <a href="wx.html">Prairie Weather</a></span><a href="../index.html#exploring">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DATA 602 Stats Toolkit · Muhammad Ahmed</title>
+<meta name="description" content="Statistics class felt like guesswork, so I built a “which test do I use?” guide. Describe your problem and it points to the method and the R code, and every example’s output comes from real R runs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#ds">Muhammad Ahmed</a><a class="back" id="back" data-v="ds exploring" href="../index.html#ds">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>Statistics · R</div>
+<h1>DATA 602 Stats Toolkit</h1>
+<p class="lede">Statistics class felt like guesswork, so I built a “which test do I use?” guide. Describe your problem and it points to the method and the R code, and every example’s output comes from real R runs.</p>
+<div class="meta"><a class="btn" href="https://mahmedkpk.github.io/Data_602_stats_toolkit/">Open the toolkit</a><a class="more" href="https://github.com/Mahmedkpk/Data_602_stats_toolkit">Code on GitHub</a><span class="st ok">Live</span></div></div>
+<figure class="hero"><img src="../img/p/toolkit/site.jpg" alt="The toolkit’s landing page" width="1440" height="900"></figure>
+</header>
+
+<article>
+<h2>The problem</h2>
+<p>In DATA 602 the hard part wasn’t running a t-test. It was knowing <strong>which</strong> test a question needed, and trusting that the output in my notes was what R would actually print.</p>
+<h2>What it does</h2>
+<ul>
+<li><strong>Find a method.</strong> A question-by-question chooser (“What is the probability about?”, “What are you planning?”) leads to the right tool, with a worked example for each path.</li>
+<li><strong>Seven topic modules:</strong> means, one-sample tests, proportions, chi-square and variance, regression, probability basics and building blocks.</li>
+<li><strong>Cheat sheets:</strong> a method map, an R function guide, R distributions and step-by-step regression workflows.</li>
+<li><strong>DATA 603 too:</strong> linear and logistic regression as two step-by-step workflows, 23 segments in lecture order, each with an explanation, a worked example, the R script and practice questions.</li>
+</ul>
+<h2>How it’s built</h2>
+<p>Plain HTML, CSS and JavaScript, no framework. A small Python build script assembles each course into one self-contained page. Another script runs every R snippet for a method in one R session and writes the <strong>real output</strong> back into the page, so no example output is typed by hand.</p>
+<p>These are my own study notes, not official course material.</p>
+</article>
+<div class="next"><span>Next project: <a href="cyclistic.html">Cyclistic bike-share case study</a></span><a href="../index.html#ds">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

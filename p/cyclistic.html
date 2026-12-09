@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclistic bike-share case study · Muhammad Ahmed</title>
+<meta name="description" content="How do annual members and casual riders use Chicago’s bike share differently? 5.74 million rides, analysed end to end in R, turned into four marketing recommendations.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#ds">Muhammad Ahmed</a><a class="back" id="back" data-v="ds" href="../index.html#ds">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>Analytics · R</div>
+<h1>Cyclistic bike-share case study</h1>
+<p class="lede">How do annual members and casual riders use Chicago’s bike share differently? 5.74 million rides, analysed end to end in R, turned into four marketing recommendations.</p>
+<div class="meta"><a class="btn" href="https://mahmedkpk.github.io/Google-Data-Capstone-Project/Cyclistic.html">Read the report</a><a class="more" href="https://github.com/Mahmedkpk/Google-Data-Capstone-Project">Code on GitHub</a><span class="st ok">On GitHub</span></div></div>
+<figure class="hero"><img src="../img/p/cyclistic/s1.jpg" alt="Title slide: Cyclistic, Google Data Analytics capstone project" width="1200" height="675"></figure>
+</header>
+<div class="facts"><div class="fact"><b>5.74M</b><span>rides, June 2023 to May 2024</span></div><div class="fact"><b>12</b><span>monthly files combined and cleaned</span></div><div class="fact"><b>4</b><span>recommendations for converting casual riders</span></div></div>
+<article>
+<h2>The question</h2>
+<p>Cyclistic, a Chicago bike-share company, wants to turn casual riders into annual members. To do that, marketing first needs to know how the two groups ride differently. Capstone for the Google Data Analytics Professional Certificate, October 2024.</p>
+<h2>Method</h2>
+<ol>
+<li>Combined 12 months of public Divvy trip data into one table and harmonised their timestamp formats.</li>
+<li>Cleaned: removed empty rows and columns, computed ride duration, dropped rides under 1 minute or over 1 day.</li>
+<li>Compared members and casual riders by day of week, month, ride length, hour of day, top stations and bike type.</li>
+</ol>
+<p>I started in SQL (BigQuery) and Tableau, then moved the whole analysis to R (tidyverse, lubridate, ggplot2) when the free tiers’ limits got in the way.</p>
+<h2>What the data showed</h2>
+<ul>
+<li><strong>Members commute; casual riders roam.</strong> Members ride most on weekdays at commute hours. Casual riders peak on Friday to Sunday.</li>
+<li><strong>Summer drives casual riding.</strong> Both groups ride most in spring and summer, but casual riding falls by a bigger share in the cold months.</li>
+<li><strong>Stations differ.</strong> At the busiest stations, led by Streeter Dr &amp; Grand Ave, casual riders made most of the starts and ends; Kingsbury St &amp; Kinzie St was the exception.</li>
+</ul>
+<h2>The presentation</h2><section class="deck" aria-label="Slides"><div class="dhead"><span></span><button class="dbtn pv" aria-label="Previous slide">‹</button><button class="dbtn nx" aria-label="Next slide">›</button></div><div class="track"><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s2.jpg" alt="Background: the question and the theory behind it." width="1200" height="675" loading="lazy"></div><figcaption>Background: the question and the theory behind it.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s3.jpg" alt="The data: 12 months, 5.7 million rides, licensed, anonymous." width="1200" height="675" loading="lazy"></div><figcaption>The data: 12 months, 5.7 million rides, licensed, anonymous.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s4.jpg" alt="Rides by day, month and bike type." width="1200" height="675" loading="lazy"></div><figcaption>Rides by day, month and bike type.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s5.jpg" alt="Ride length and start time." width="1200" height="675" loading="lazy"></div><figcaption>Ride length and start time.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s6.jpg" alt="Top start and end stations." width="1200" height="675" loading="lazy"></div><figcaption>Top start and end stations.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s7.jpg" alt="Key takeaways." width="1200" height="675" loading="lazy"></div><figcaption>Key takeaways.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/cyclistic/s8.jpg" alt="Recommendations: seasonal, time-of-day and station-based campaigns, and longer-ride discounts." width="1200" height="675" loading="lazy"></div><figcaption>Recommendations: seasonal, time-of-day and station-based campaigns, and longer-ride discounts.</figcaption></figure></div></section>
+</article>
+<div class="next"><span>Next project: <a href="family-tree.html">Family tree graph</a></span><a href="../index.html#ds">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

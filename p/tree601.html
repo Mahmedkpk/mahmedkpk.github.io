@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a few routine tests predict heart disease? · Muhammad Ahmed</title>
+<meta name="description" content="Our 4-level decision tree correctly classified 81% of 154 unseen patients, and one question about chest pain type alone got 77%.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#ds">Muhammad Ahmed</a><a class="back" id="back" data-v="ds" href="../index.html#ds">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>Team project · Decision tree · Python</div>
+<h1>Can a few routine tests predict heart disease?</h1>
+<p class="lede">Our 4-level decision tree correctly classified 81% of 154 unseen patients, and one question about chest pain type alone got 77%.</p><p class="team">Team project with Joy Umejiego and Sandra Igboanugo. DATA 601, University of Calgary, Fall 2026.</p>
+<div class="meta"><a class="btn" href="https://github.com/Mahmedkpk/heart-disease-analysis/tree/main/601-decision-tree">Code on GitHub</a><a class="more" href="https://github.com/Mahmedkpk/heart-disease-analysis/blob/main/601-decision-tree/slides.pdf">Slides</a><span class="st">Team of 3</span></div></div>
+<figure class="hero"><img src="../img/p/tree601/s11.jpg" alt="Slide: tree depth vs accuracy on training and new patients" width="1600" height="900"></figure>
+</header>
+<div class="facts"><div class="fact"><b>81%</b><span>accuracy on 154 unseen patients, vs 51% by always guessing “disease”</span></div><div class="fact"><b>0.82</b><span>recall: 65 of 79 sick patients caught</span></div><div class="fact"><b>766</b><span>patients kept, from all four hospitals</span></div><div class="fact"><b>4</b><span>levels in the final tree</span></div></div>
+<article>
+<h2>What we did</h2>
+<ol>
+<li><strong>Explored</strong> 920 patients from four hospitals in the UCI Heart Disease dataset. Stress-test markers moved most with disease: exercise angina, ST depression and max heart rate.</li>
+<li><strong>Found the gaps came from hospitals, not patients.</strong> The vessel scan, thallium test, ST slope and cholesterol were missing for most patients outside Cleveland, and cholesterol for every Swiss patient. Filling them in would teach the tree which hospital skipped a test, so we dropped those four columns and kept <strong>766 patients</strong> from all four hospitals. That lifted recall from 0.64 to 0.82.</li>
+<li><strong>Prepared</strong> the data: yes/no to 1/0, one-hot chest pain type and resting ECG, severity 0 to 4 turned into disease yes/no. Hospital was left out on purpose, since disease rates ran from 36% to 98% by hospital.</li>
+<li><strong>Modelled.</strong> An unlimited tree hit 100% on training and 73% on new patients: it memorised. Comparing depths 1 to 10, a 4-level tree did best.</li>
+<li><strong>Interpreted</strong> with permutation importance: asymptomatic chest pain, ST depression and exercise angina matter most. Exercise angina had the strongest correlation but ranks third, because it overlaps with ST depression from the same stress test.</li>
+</ol><section class="deck" aria-label="DATA 601 slides"><div class="dhead"><span></span><button class="dbtn pv" aria-label="Previous slide">‹</button><button class="dbtn nx" aria-label="Next slide">›</button></div><div class="track"><figure class="slide"><div class="im"><img src="../img/p/tree601/s04.jpg" alt="The gaps came from hospitals, not patients." width="1600" height="900" loading="lazy"></div><figcaption>The gaps came from hospitals, not patients.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/tree601/s05.jpg" alt="Drop columns, not patients." width="1600" height="900" loading="lazy"></div><figcaption>Drop columns, not patients.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/tree601/s07.jpg" alt="Surprise: “no chest pain” meant more disease." width="1600" height="900" loading="lazy"></div><figcaption>Surprise: “no chest pain” meant more disease.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/tree601/s12.jpg" alt="The final model, in plain questions." width="1600" height="900" loading="lazy"></div><figcaption>The final model, in plain questions.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/tree601/s13.jpg" alt="On unseen patients, 4 out of 5 right." width="1600" height="900" loading="lazy"></div><figcaption>On unseen patients, 4 out of 5 right.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/tree601/s14.jpg" alt="What the model leans on, and a plot twist." width="1600" height="900" loading="lazy"></div><figcaption>What the model leans on, and a plot twist.</figcaption></figure><figure class="slide"><div class="im"><img src="../img/p/tree601/s15.jpg" alt="What we learned." width="1600" height="900" loading="lazy"></div><figcaption>What we learned.</figcaption></figure></div></section><h2>Limitations</h2>
+<ul>
+<li>A first screen, not a diagnosis: it still misses about 1 in 6 sick patients.</li>
+<li>All patients were referred for testing, in 1981 to 1984.</li>
+<li>The test set also helped pick the tree depth, so 81% may be slightly optimistic.</li>
+</ul>
+<p><strong>Stack:</strong> Python, pandas, scikit-learn. The next two courses took the same data further: <a href="heart.html">which tests matter, and by how much</a>.</p>
+</article>
+<div class="next"><span>Next project: <a href="datathon.html">Heavy-oil production forecast and well attention list</a></span><a href="../index.html#ds">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>

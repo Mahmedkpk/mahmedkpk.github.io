@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calgary Transit Live · Muhammad Ahmed</title>
+<meta name="description" content="Every reporting Calgary bus on one map, refreshed from the City’s open real-time feed. Search a route to follow it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div class="band"><div class="wrap">
+<nav><a class="home" href="../index.html#exploring">Muhammad Ahmed</a><a class="back" id="back" data-v="exploring" href="../index.html#exploring">Back to work</a><button class="toggle" id="t" aria-pressed="true">Light mode</button></nav>
+<header class="ph">
+<div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2s-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></svg>Real-time map · Open data</div>
+<h1>Calgary Transit Live</h1>
+<p class="lede">Every reporting Calgary bus on one map, refreshed from the City’s open real-time feed. Search a route to follow it.</p>
+<div class="meta"><a class="btn" href="https://calgary-transit-live.vercel.app/">Open the live map</a><span class="st ok">Live</span></div></div>
+<figure class="hero tall"><img src="../img/p/live/live.jpg" alt="Calgary Transit Live: a map of Calgary with live bus positions and the route search panel" width="1003" height="1204"></figure>
+</header>
+
+<article>
+<h2>The idea</h2>
+<p>Calgary Transit’s real-time feed is open data, but it arrives as compact binary that only an app can read. I wanted the plain version anyone can open: a map of where the buses are right now.</p>
+<h2>How it works</h2>
+<ul>
+<li>Buses report their GPS position every 15 to 30 seconds, and the City publishes it as a GTFS-Realtime feed.</li>
+<li>A small relay decodes the feed and matches each bus to its route using the published timetable.</li>
+<li>The browser asks the relay for fresh positions every 15 seconds and glides each dot to its new spot, so buses move smoothly instead of jumping.</li>
+<li>CTrains don’t report in the GPS feed, so their lines are drawn for reference only.</li>
+</ul><div class="note">Unofficial. Contains information licensed under the Open Government Licence – City of Calgary. See also <a href="wheres-my-bus.html">Where’s My Bus?</a>, the team project on the same feed.</div>
+</article>
+<div class="next"><span>Next project: <a href="toolkit.html">DATA 602 Stats Toolkit</a></span><a href="../index.html#exploring">All work</a></div>
+</div></div>
+<dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
+<script src="page.js"></script>
+</body>
+</html>
