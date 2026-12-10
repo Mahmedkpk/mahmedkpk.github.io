@@ -5,7 +5,7 @@ dark(r.classList.contains('dark'));
 tb.addEventListener('click',()=>{const d=!r.classList.contains('dark');dark(d);try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}});
 /* back link returns to the view the visitor came from */
 let v='';try{v=localStorage.getItem('viewer')||''}catch(e){}
-const back=document.getElementById('back'),views={exploring:'Just exploring',ds:'Data science',research:'Research'};
+const back=document.getElementById('back'),views={exploring:'Explore my work',ds:'Data science projects',research:'Research & writing'};
 const pref=back.dataset.v.split(' ');const k=views[v]&&pref.includes(v)?v:pref[0];
 back.href='../index.html#'+k;back.textContent='Back to '+views[k];
 /* slide decks */

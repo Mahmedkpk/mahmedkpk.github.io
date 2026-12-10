@@ -1,0 +1,127 @@
+/* The intro and the pages behind the doors */
+html{overflow-x:clip}
+:root{--ease:cubic-bezier(.16,1,.3,1);--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+body{font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html.page .intro{display:none}
+html:not(.page) .bar,html:not(.page) .pg{display:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.intro,.pg,.bar{position:relative;z-index:1}
+.corner{position:absolute;top:0;right:0;left:0;z-index:5;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding:22px clamp(20px,4vw,56px) 0;font-size:15px}
+.corner a{text-decoration:none}
+.mono{font-family:var(--mono);font-size:12.5px;letter-spacing:0;color:var(--mute)}
+.ghost{background:none;border:1px solid var(--line);color:var(--acc);font:500 14px/1 Inter,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;transition:border-color .2s}
+.ghost:hover,.ghost:focus-visible{border-color:var(--acc);outline:none}
+.me-photo{font-family:Inter,sans-serif}
+/* header bar on the pages */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;min-height:62px;padding-inline:clamp(20px,4vw,56px);font-size:15px}
+.bar a{text-decoration:none}
+.bar .me{color:var(--ink);font-weight:600;margin-right:auto;white-space:nowrap}
+.bar .tabs{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
+.bar .tabs a{padding:6px 14px;border-radius:999px;color:var(--mute);white-space:nowrap;transition:color .2s,background .2s}
+.bar .tabs a:hover{color:var(--ink)}
+.bar .tabs a[aria-current]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.bar .end{display:flex;align-items:center;gap:20px;margin-left:auto}
+.bar .end a[aria-current]{color:var(--ink)}
+/* a view page */
+.pg{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.vt{min-height:min(46svh,420px);display:flex;flex-direction:column;justify-content:flex-end;padding:60px 0 56px;max-width:36em}
+.vt .mono{margin:0 0 18px}
+.vt h1{font:600 clamp(38px,5vw,68px)/1.02 Inter,sans-serif;letter-spacing:-.035em;margin:0 0 18px}
+.vt p.say{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--mute);max-width:30em}
+.feat{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;text-decoration:none;color:inherit;padding-bottom:clamp(48px,8vh,88px);border-bottom:1px solid var(--line)}
+.feat .shot{aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:var(--tile);border:1px solid var(--line)}
+.feat .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .9s var(--ease)}
+.feat .shot.type{display:grid;place-items:center;font:500 15px/1.3 var(--mono);color:var(--mute)}
+.feat:hover .shot img{transform:scale(1.025)}
+.feat h2{font:600 clamp(26px,2.6vw,36px)/1.12 Inter,sans-serif;letter-spacing:-.025em;margin:0 0 12px;transition:color .2s}
+.feat:hover h2{color:var(--acc)}
+.feat p{margin:0 0 12px;font-size:17px;color:var(--mute)}
+.feat .meta{font-size:14px;margin-bottom:14px}
+.rows{list-style:none;margin:0;padding:0}
+.rows a{display:grid;grid-template-columns:44px minmax(0,1fr) 168px;gap:clamp(16px,3vw,40px);align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.rows .n{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.rows h3{font:500 clamp(19px,1.6vw,22px)/1.3 Inter,sans-serif;letter-spacing:-.015em;margin:0 0 4px;transition:color .2s}
+.rows p{margin:0;color:var(--mute);font-size:15.5px}
+.rows small{display:block;margin-top:6px;color:var(--mute);font-size:13.5px}
+.rows .th{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--tile);border:1px solid var(--line);display:grid;place-items:center;font:500 13px/1.25 Inter,sans-serif;color:var(--mute);text-align:center;padding:0}
+.rows .th img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .7s var(--ease)}
+.rows a:hover h3,.rows a:focus-visible h3{color:var(--acc)}
+.rows a:hover .th img{transform:scale(1.05)}
+.pg.in .vt,.pg.in .feat,.pg.in .rows li{animation:up .8s var(--ease) both}
+.pg.in .feat{animation-delay:.08s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.next{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:44px 0 0;font-size:16px}
+.next a{text-decoration:none}
+/* about page */
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);padding-bottom:40px}
+.ab p{margin:0 0 18px;font-size:clamp(17px,1.5vw,19px);line-height:1.6}
+.ab p.small{font-size:13.5px;color:var(--mute)}
+.ab .me-photo{width:132px;height:132px;font-size:28px;margin-bottom:22px}
+.path{list-style:none;margin:8px 0 0;padding:0}
+.path li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.path b{font-weight:500;display:block}
+.path span{color:var(--mute);font-size:14.5px}
+.path .y{font-family:var(--mono);font-size:12.5px;color:var(--mute);padding-top:3px}
+.pg footer{margin-top:clamp(70px,12vh,120px);border-top:1px solid var(--line);padding:26px 0 90px;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 22px}
+.pg footer a{text-decoration:none}
+@media (max-width:760px){
+ .bar .in{flex-wrap:wrap;gap:10px 16px;padding-block:12px}
+ .bar .tabs{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);border-radius:16px}
+ .bar .tabs a{padding:7px 4px;font-size:13px;line-height:1.25;text-align:center;white-space:normal;border-radius:13px;display:grid;place-items:center}
+ .bar .tbtn{display:none}
+ .vt{min-height:34svh;padding:40px 0 36px}
+ .feat{grid-template-columns:1fr}
+ .rows a{grid-template-columns:minmax(0,1fr) 96px;gap:14px}
+ .rows .n{display:none}
+ .ab{grid-template-columns:1fr}
+ .corner{padding-top:16px}
+}
+@media (prefers-reduced-motion:reduce){.pg.in .vt,.pg.in .feat,.pg.in .rows li{animation:none}}
+@media (max-width:760px){html.page #bg{opacity:.4!important}}
+.pg:focus{outline:none}
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(56px,7vw,96px) clamp(32px,5vw,72px)}
+.card{text-decoration:none;color:inherit}
+.pg.in .card{animation:up .8s var(--ease) both}
+.card .shot{aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:var(--tile);border:1px solid var(--line)}
+.card .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s var(--ease)}
+.card:hover .shot img{transform:scale(1.02)}
+.card .shot.type{display:grid;place-items:center;font:500 22px/1.25 Inter,sans-serif;letter-spacing:-.02em;color:var(--mute);padding:20px;text-align:center}
+.card h3{font:500 20px/1.3 Inter,sans-serif;letter-spacing:-.012em;margin:20px 0 6px;transition:color .2s}
+.card:hover h3,.card:focus-visible h3{color:var(--acc)}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card small{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
+.cards+.next{margin-top:clamp(40px,6vh,70px);border-top:1px solid var(--line)}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pg.in .card{animation:none}}
+.card.off{cursor:default}
+.card.off:hover h3{color:inherit}
+.card.off:hover .shot img{transform:none}
+/* About in a résumé-header pattern: name, roles, one short factual paragraph, photo */
+.abu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center;min-height:calc(100svh - 62px);padding:clamp(40px,8vh,90px) 0}
+.abu h1{font:300 clamp(46px,6.6vw,96px)/1 Inter,sans-serif;letter-spacing:-.035em;margin:0 0 clamp(36px,7vh,72px)}
+.abu .roles{list-style:none;margin:0 0 26px;padding:0;font-size:clamp(19px,1.9vw,26px);line-height:1.35;font-weight:400}
+.abu .roles li{padding:2px 0}
+.abu .roles li:nth-child(n+3){color:var(--mute)}
+.abu p{margin:0;max-width:40em;color:var(--mute);font-size:17px;line-height:1.6}
+.abu .pic .me-photo{width:clamp(180px,22vw,300px);height:clamp(180px,22vw,300px);font-size:clamp(34px,3vw,48px);box-shadow:0 0 0 1px var(--line),0 0 0 14px color-mix(in srgb,var(--acc) 10%,transparent),0 0 60px 6px color-mix(in srgb,var(--acc) 22%,transparent)}
+/* roles in one line: the current one bold on its own, the past ones smaller and muted, separated by dots */
+.abu .r1{margin:0 0 10px;font-size:clamp(19px,1.9vw,26px);line-height:1.35;font-weight:600;color:var(--ink)}
+.abu .r2{margin:0 0 28px;font-size:14px;line-height:1.6;color:var(--mute);max-width:none}
+.abu .r2 span{white-space:nowrap}.abu .r2 span:not(:last-child)::after{content:"·";margin:0 .55em;opacity:.7}
+/* portrait as a cut-out standing in a soft blue glow; no frame, the bottom fades into the page */
+/* About portrait: the original transparent photo, unedited, with an independent atmospheric glow behind it (understated, cinematic, no halo) */
+.abu .pic.cut{position:relative;isolation:isolate;width:clamp(280px,30vw,480px);max-width:500px;overflow:visible;align-self:center;margin-right:calc(-1*clamp(0px,50vw - 640px,170px))}
+.abu:has(.pic.cut){column-gap:clamp(28px,3.5vw,56px)}
+/* independent glow: muted steel blue, elliptical, behind the head and upper shoulders, broad soft falloff */
+.abu .pic.cut::before{content:"";position:absolute;inset:-15% -25% -5% -25%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 36%,rgba(75,125,190,.50) 0%,rgba(49,90,150,.33) 22%,rgba(28,57,105,.17) 42%,rgba(15,30,55,.06) 60%,transparent 76%);
+ filter:blur(24px)}
+html:not(.dark) .abu .pic.cut::before{opacity:.5}
+/* original, unmodified photograph; only an opacity mask blends the bottom into the page */
+.abu .pic.cut .me{display:block;position:relative;width:100%;height:auto;object-fit:contain;
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.85) 80%,rgba(0,0,0,.4) 92%,transparent 100%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.85) 80%,rgba(0,0,0,.4) 92%,transparent 100%)}
+@media (max-width:760px){.abu .pic.cut{width:min(86vw,380px);margin:0 auto -6px;align-self:auto}.abu .r2 span{white-space:normal;display:block}.abu .r2 span:not(:last-child)::after{content:none}.abu{grid-template-columns:1fr;min-height:0}.abu .pic{order:-1}}

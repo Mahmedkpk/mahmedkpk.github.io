@@ -1,0 +1,40 @@
+/* Cobalt theme tokens. Blue marks only what can be clicked. */
+:root{color-scheme:light;--page:#ffffff;--bg:#ffffff;--tile:#f5f5f7;--ink:#0f1b2d;--mute:#5b6577;--line:#e5e7eb;--acc:#2251ff;--accink:#fff;--mark:#ffe36e;--markink:#0f1b2d;--ok:#16a34a;--shadow:0 10px 30px -20px rgba(15,27,45,.35)}
+:root.dark{color-scheme:dark;--page:#0a1120;--bg:#0d1526;--tile:#111b30;--ink:#e8edf6;--mute:#9aa3b2;--line:#1f2b44;--acc:#7c9bff;--accink:#0a1120;--mark:rgba(255,227,110,.85);--ok:#4ade80;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--acc)}
+.disp{font-family:"Inter Tight",-apple-system,Inter,sans-serif;letter-spacing:-.025em}
+.mk{background:linear-gradient(104deg,transparent 0 1%,var(--mark) 3% 96%,transparent 99%);background-size:100% 72%;background-position:0 75%;background-repeat:no-repeat;padding:0 .08em;color:var(--markink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lo{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:.08em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.tbtn{all:unset;cursor:pointer;font-size:13px;color:var(--mute);padding:10px 4px;min-height:24px}
+.tbtn:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.st{font-size:13px;color:var(--mute);white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.st.ok::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+/* path */
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;padding-block:clamp(50px,8vw,90px) 40px}
+.path h2{font:600 clamp(24px,2.8vw,34px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0}
+.path dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 26px}
+.path dt{color:var(--mute);font-size:15px;white-space:nowrap}
+.path dd{margin:0}
+.path dd span{color:var(--mute)}
+@media (max-width:760px){.path{grid-template-columns:1fr}}
+/* contact panel */
+dialog.contact{border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);padding:28px;width:min(440px,calc(100vw - 32px))}
+dialog.contact::backdrop{background:rgba(5,10,20,.55);backdrop-filter:blur(4px)}
+dialog.contact h2{margin:0 0 18px;font:600 24px/1.1 "Inter Tight",sans-serif}
+dialog.contact .x{all:unset;cursor:pointer;position:absolute;right:14px;top:10px;font-size:26px;color:var(--mute);width:44px;height:44px;text-align:center}
+.way span{display:block;font-size:13px;color:var(--mute)}
+.way b{display:block;font-weight:600;margin:2px 0 14px;overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts a,.acts button{all:unset;cursor:pointer;padding:10px 18px;border-radius:999px;font-size:15px;background:var(--acc);color:var(--accink)}
+.acts button{background:none;color:var(--acc);box-shadow:inset 0 0 0 1px var(--line)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* photo placeholder: swap the initials for <img src="img/me.jpg" alt="Muhammad Ahmed"> when the photo is ready */
+.me-photo{display:grid;place-items:center;border-radius:50%;background:var(--tile);border:1px solid var(--line);color:var(--mute);font:600 15px/1 "Inter Tight",sans-serif;letter-spacing:.02em;overflow:hidden;flex:none}
+.me-photo img{width:100%;height:100%;object-fit:cover}
