@@ -24,9 +24,9 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 .s{position:absolute;transition:opacity .2s linear}
 .s1{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}
 .s1 .me-photo{width:112px;height:112px;font-size:24px;margin-bottom:26px;box-shadow:0 0 0 10px color-mix(in srgb,var(--page) 70%,transparent)}
-.who{margin:0 0 18px;font-size:16px;color:var(--ink);font-weight:500}
+.who{margin:0 0 22px;font-size:clamp(16px,1.4vw,20px);color:var(--ink);font-weight:500}
 .who span{color:var(--mute);font-weight:400}
-.s1 h1{font:500 clamp(26px,3.2vw,42px)/1.18 Inter,sans-serif;letter-spacing:-.025em;margin:0;max-width:17em;text-wrap:balance}
+.s1 h1{font:500 clamp(32px,4.4vw,62px)/1.14 Inter,sans-serif;letter-spacing:-.025em;margin:0;max-width:17em;text-wrap:balance}
 .s1 h1 .mk{font-weight:500}
 .s3{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px 40px;pointer-events:none}
 .q{font:700 clamp(44px,6.4vw,92px)/1 Inter,sans-serif;letter-spacing:-.045em;margin:0 0 clamp(34px,6svh,64px);text-align:center}
@@ -53,16 +53,24 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 .door:hover .hl,.door:focus-visible .hl{animation:sweep 2.4s ease-in-out infinite}
 @keyframes sweep{0%{transform:scaleX(0)}45%,100%{transform:scaleX(1)}}
 .skip{position:absolute;right:clamp(20px,4vw,56px);bottom:22px;z-index:5;transition:opacity .3s}
-.cue{position:absolute;left:50%;bottom:26px;width:1px;height:44px;background:var(--line);overflow:hidden;transition:opacity .3s}
-.cue::after{content:"";position:absolute;left:-1px;top:-6px;width:3px;height:6px;background:var(--acc);animation:fall 2.2s var(--ease) infinite}
-@keyframes fall{to{transform:translateY(56px)}}
+/* scroll cue: a small arrow on its own dark disc, so the particles never swallow it; a slow glow and a gentle bob */
+.cue{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:5;width:46px;height:46px;padding:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--acc);
+ background:color-mix(in srgb,var(--page) 82%,transparent);border:1px solid color-mix(in srgb,var(--acc) 50%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ animation:glow 2.6s ease-in-out infinite;transition:opacity .3s,border-color .2s}
+.cue svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:bob 2.6s ease-in-out infinite}
+.cue:hover,.cue:focus-visible{border-color:var(--acc)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 40%,transparent),0 0 14px -2px color-mix(in srgb,var(--acc) 30%,transparent)}
+ 60%{box-shadow:0 0 0 11px color-mix(in srgb,var(--acc) 0%,transparent),0 0 26px 2px color-mix(in srgb,var(--acc) 45%,transparent)}}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 .leaving .stage>*:not(.corner){opacity:0!important;transition:opacity .45s}
 @media (max-width:760px){
  .door{width:calc((100vw - 64px)/3);gap:12px}
  .door b{font-size:13px}
- .skip{bottom:64px}
+ .skip{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .cue{width:54px;height:54px;bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+ .cue svg{width:21px;height:21px}
 }
-@media (prefers-reduced-motion:reduce){.cue::after{animation:none;top:20px}}
+
 </style>
 </head>
 <body>
@@ -80,7 +88,7 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 <a class="door" href="#ds" data-k="ds"><span class="tile" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sk" d="M14 14v72h72" opacity=".5"/><g class="fi"><circle class="pop" cx="26" cy="72" r="3.6"/><circle class="pop" style="animation-delay:.12s" cx="34" cy="62" r="3.6"/><circle class="pop" style="animation-delay:.24s" cx="44" cy="66" r="3.6"/><circle class="pop" style="animation-delay:.36s" cx="52" cy="50" r="3.6"/><circle class="pop" style="animation-delay:.48s" cx="62" cy="46" r="3.6"/><circle class="pop" style="animation-delay:.6s" cx="70" cy="34" r="3.6"/><circle class="pop" style="animation-delay:.72s" cx="78" cy="30" r="3.6"/></g><path class="sk ac draw" pathLength="100" d="M20 78 84 24" stroke-width="3"/></svg></span><b>Data science projects</b></a>
 <a class="door" href="#research" data-k="research"><span class="tile" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sk" d="M28 12h32l16 16v60H28z"/><path class="sk" d="M60 12v16h16" opacity=".6"/><rect class="hl" x="35" y="50" width="34" height="9" rx="2"/><path class="sk" d="M36 40h30M36 54.5h28M36 68h30M36 78h20" opacity=".75"/></svg></span><b>Research &amp; writing</b></a>
 </nav></div>
-<span class="cue" id="cue" aria-hidden="true"></span>
+<button class="cue" id="cue" type="button" aria-label="Scroll down to the three doors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
 <button class="skip ghost" id="skip" type="button">Skip</button>
 </div>
 </section>
@@ -125,7 +133,7 @@ function frame(now){const c=cols(),tm=(now-t0)/1000,st=still();cx.clearRect(0,0,
  else{const out=ease(p/.4),inn=ease((p-.3)/.5);
   s1.style.opacity=1-out;s1.style.transform=`translateY(${-p*H*.55}px)`;
   s3.style.opacity=inn;s3.style.transform=`translateY(${(1-inn)*H*.4}px)`;s3.classList.toggle('live',p>.6);
-  cue.style.opacity=skip.style.opacity=1-ease(p/.3);skip.tabIndex=p>.3?-1:0}
+  cue.style.opacity=skip.style.opacity=1-ease(p/.3);skip.tabIndex=cue.tabIndex=p>.3?-1:0;cue.style.pointerEvents=p>.3?'none':''}
  for(const q of pts){const e=ease((T-q.dl*.4)/.6),w=st?0:(1-e)*q.amp,
    fx=-W*.03+(q.d.x/10)*W*1.06,fy=Rs.y(fx)-(q.d.y-fitAll.a-fitAll.b*q.d.x)*Rs.k,
    x=lerp(q.hx+Math.cos(tm*q.sp+q.ph)*w,fx,e),y=lerp(q.hy+Math.sin(tm*q.sp*1.3+q.ph)*w,fy,e);
@@ -143,6 +151,7 @@ function frame(now){const c=cols(),tm=(now-t0)/1000,st=still();cx.clearRect(0,0,
  cx.globalAlpha=1;if(!st&&(mode==='intro'||Math.abs(cv.style.opacity-.12)>.01))raf=requestAnimationFrame(frame)}
 doors.forEach(el=>el.addEventListener('click',e=>{if(still())return;e.preventDefault();intro.classList.add('leaving');setTimeout(()=>{location.hash=el.dataset.k},380)}));
 skip.addEventListener('click',()=>{scrollTo({top:intro.offsetTop+(intro.offsetHeight-innerHeight),behavior:still()?'auto':'smooth'});setTimeout(()=>doors[0].focus({preventScroll:true}),still()?0:900)});
+cue.addEventListener('click',()=>skip.click());
 addEventListener('scroll',()=>loop(),{passive:true});
 new ResizeObserver(()=>{build();loop()}).observe(cv);
 build();site.start();loop();
