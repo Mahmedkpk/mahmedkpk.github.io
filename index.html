@@ -54,8 +54,8 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 @keyframes sweep{0%{transform:scaleX(0)}45%,100%{transform:scaleX(1)}}
 .skip{position:absolute;right:clamp(20px,4vw,56px);bottom:22px;z-index:5;transition:opacity .3s}
 /* scroll cue: three stacked chevrons, no disc; a glow runs down them top to bottom, like a shimmer pointing the way */
-.cue{all:unset;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:5;width:44px;height:52px;display:grid;place-items:center;cursor:pointer;color:var(--acc);transition:opacity .3s}
-.cue svg{width:26px;height:40px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cue{all:unset;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:5;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;color:var(--acc);transition:opacity .3s}
+.cue svg{width:16px;height:24px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .cue path{opacity:.3;animation:shim 1.8s ease-in-out infinite;filter:drop-shadow(0 0 5px var(--acc))}
 .cue path:nth-child(2){animation-delay:.2s}.cue path:nth-child(3){animation-delay:.4s}
 @keyframes shim{0%,100%{opacity:.3}35%{opacity:1}}
@@ -67,7 +67,7 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
  .door b{font-size:13px}
  .skip{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
  .cue{bottom:calc(26px + env(safe-area-inset-bottom,0px))}
- .cue svg{width:30px;height:46px}
+ .cue svg{width:18px;height:27px}
 }
 
 </style>
