@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This website · Muhammad Ahmed</title>
-<meta name="description" content="A portfolio that asks what brings you here before it shows anything, so a data scientist, a researcher and a curious friend each land on the work that fits them.">
+<meta name="description" content="A portfolio built with HTML, CSS and JavaScript. Visitors can go straight to a case study or explore the collection through an animated regression plot.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232251ff'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EMA%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.remove("dark")}catch(e){}</script>
@@ -16,25 +16,25 @@
 <header class="ph">
 <div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/><path d="M6 6.5h.01M9 6.5h.01"/></svg>Web · Design</div>
 <h1>This website</h1>
-<p class="lede">A portfolio that asks what brings you here before it shows anything, so a data scientist, a researcher and a curious friend each land on the work that fits them.</p>
+<p class="lede">A portfolio built with HTML, CSS and JavaScript. Visitors can go straight to a case study or explore the collection through an animated regression plot.</p>
 <div class="meta"><span class="st ok">Live</span></div></div>
 <figure class="hero"><img src="../img/p/site/intro.jpg" alt="The “What brings you here?” screen, with drifting points and a live regression line" width="1440" height="900"></figure>
 </header>
 
 <article>
 <h2>The idea</h2>
-<p>A portfolio usually opens on everything at once. Mine covers statistics coursework, a forecasting competition, a research paper and apps I build for myself, and a hiring manager for a data role shouldn’t have to dig past a weather wallpaper to find the regression work. So the site starts by asking <strong>what brings you here?</strong> and sorts the work for that person.</p>
+<p>Someone reviewing a job application can go straight to my experience. A client can find a comparable project and see what I could deliver. Both routes lead to the same body of work.</p>
 <h2>The details</h2>
 <ul>
-<li><strong>The intro screen</strong> is a small piece of data science: points drift across the background, and a least-squares line is refitted to them on every frame, leaning toward your cursor as the points gather around it. The equation and r update live in the corner.</li>
-<li><strong>Views, not pages.</strong> Just exploring, Data science and Research each reorder the same projects and lead with the one that matters most to that reader. Links like <code>#ds</code> skip the intro, and the site remembers your last pick.</li>
+<li><strong>Animated regression.</strong> Scrolling moves the points into a simulated dataset and reveals its least-squares fit. The data uses a fixed random seed so each visitor sees the same example.</li>
+<li><strong>Project collections.</strong> Explore my work, Data science projects and Research &amp; writing each reorder the same projects and lead with the one that matters most to that reader. Links like <code>#ds</code> skip the intro, and the site remembers your last pick.</li>
 <li><strong>One look, each project’s own graphics.</strong> Every card has the same frame, but the picture is the project’s real slide, diagram or screenshot.</li>
 <li><strong>Blue only for things you can click.</strong> Labels and status chips stay neutral, so links are easy to spot.</li>
 <li><strong>Dark by default</strong>, with a light mode that is remembered.</li>
-</ul><figure class="f wide"><div class="im"><img src="../img/p/site/hero.jpg" alt="The home page: who I am, three areas of work, then the projects for the chosen view." width="1440" height="900" loading="lazy"></div><figcaption>The home page: who I am, three areas of work, then the projects for the chosen view.</figcaption></figure><h2>How it’s built</h2>
-<p>Plain HTML, CSS and JavaScript with no framework or build step, hosted on GitHub Pages. Once you scroll, the header shrinks into a small bar that grows when you point at it, so it’s always in reach without getting in the way. Project cards are data, so adding a project means adding one entry and, for a project page like this one, one write-up.</p>
+</ul><figure class="f wide"><div class="im"><img src="../img/p/site/hero.jpg" alt="An earlier version of the homepage and project collections." width="1440" height="900" loading="lazy"></div><figcaption>An earlier version of the homepage and project collections.</figcaption></figure><h2>How it’s built</h2>
+<p>Plain HTML, CSS and JavaScript with no framework or build step, hosted on GitHub Pages. On individual project pages, once you scroll, the header shrinks into a small bar that grows when you point at it, so it’s always in reach without getting in the way. Project cards are data, so adding a project means adding one entry and, for a project page like this one, one write-up.</p>
 </article>
-<div class="next"><span>Next project: <a href="wheres-my-bus.html">Where’s My Bus? Streaming and spatial data in Calgary Transit</a></span><a href="../index.html#exploring">All work</a></div>
+<div class="next"><a href="services.html">Discuss a similar project</a><a href="../index.html#about">My experience</a><span>Next project: <a href="wheres-my-bus.html">Where’s My Bus? Streaming and spatial data in Calgary Transit</a></span><a href="../index.html#exploring">More projects</a></div>
 </div></div>
 <dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
 <script src="page.js"></script>

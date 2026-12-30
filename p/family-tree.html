@@ -17,7 +17,7 @@
 <div><div class="cat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>Graph modelling · FastAPI · React</div>
 <h1>Family tree graph</h1>
 <p class="lede">Every relation, from cousins to in-laws, is worked out from just two kinds of link. Add people, draw the links, and the app tells you how any two people are related.</p>
-<div class="meta"><span class="st">Demo coming</span></div></div>
+<div class="meta"><span class="st">Prototype · Screenshots</span></div></div>
 <figure class="hero"><img src="../img/p/family-tree/kin.jpg" alt="Family tree app with two people selected and the panel naming them first cousins. Fictional family." width="1600" height="1000"></figure>
 </header>
 
@@ -26,14 +26,14 @@
 <p>Family trees are graphs, but most tools store them as forms. Relatives end up typed in twice (“Ali is Sara’s brother”, “Sara is Ali’s sister”) and the two entries drift apart. I wanted a tree that stores the minimum and <strong>computes</strong> the rest.</p>
 <h2>How it works</h2>
 <ul>
-<li><strong>Two kinds of link.</strong> Parent–child and partner. Siblings, cousins, aunts, in-laws and step-relations are never stored: they are worked out by walking the graph, so they can’t contradict each other.</li>
+<li><strong>Two kinds of link.</strong> Parent–child and partner. Siblings, cousins, aunts, in-laws and step-relations are never stored: they are worked out by walking the graph, so editing one parent link updates the derived relationships. For example, if two people have parents who are siblings, the app can identify them as first cousins.</li>
 <li><strong>Click two people</strong> and the side panel names the relationship, such as “First cousin”.</li>
 <li><strong>Add by direction.</strong> The + arrows around a person add a parent above, a child below or a partner beside, so the relationship is set by where you click.</li>
 <li><strong>A layout that stays readable.</strong> The layout minimises crossing lines; drag to reorder, and Unknown persons fill gaps.</li>
 <li><strong>Several trees, standard formats.</strong> Separate named trees, GEDCOM and JSON import and export, a fan view and undo.</li>
 </ul><figure class="f wide"><div class="im"><img src="../img/p/family-tree/tree.jpg" alt="A fictional three-generation family, laid out to keep lines from crossing." width="1600" height="1000" loading="lazy"></div><figcaption>A fictional three-generation family, laid out to keep lines from crossing.</figcaption></figure><p><strong>Stack:</strong> Python (FastAPI), SQLite, React, D3.</p><div class="note">Screens show a made-up family.</div>
 </article>
-<div class="next"><span>Next project: <a href="daybreak.html">Daybreak market brief</a></span><a href="../index.html#exploring">All work</a></div>
+<div class="next"><a href="services.html">Discuss a similar project</a><a href="../index.html#about">My experience</a><span>Next project: <a href="daybreak.html">Daybreak market brief</a></span><a href="../index.html#exploring">More projects</a></div>
 </div></div>
 <dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
 <script src="page.js"></script>

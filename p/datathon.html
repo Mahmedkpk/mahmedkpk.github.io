@@ -22,6 +22,8 @@
 </header>
 <div class="facts"><div class="fact"><b>32% vs 40%</b><span>monthly error per well: LightGBM vs Arps decline curves</span></div><div class="fact"><b>1.0% vs 3.1%</b><span>error on the fleet’s 12-month total</span></div><div class="fact"><b>−18%</b><span>oil from today’s wells next year, vs the last 12 months</span></div><div class="fact"><b>< 1 min</b><span>to re-forecast every well, retraining included</span></div></div>
 <article>
+<h2>What the forecast changes</h2>
+<p>For a planner, the question is how much oil the fleet can produce over the next year. On historical tests, LightGBM averaged 1.0% error on that total, compared with 3.1% for Arps decline curves. Individual wells were much harder to forecast. A shortfall alone gave no extra warning of a repair, so I would use it to trigger an engineering review.</p>
 <h2>The brief</h2>
 <p>DSMLC Datathon 2026, Strathcona Resources case (Chirality Research × Canary Labs), theme: optimization. Every budget, drilling plan and production target starts with one number: how much oil the wells you already have will make next year. Most of the industry still gets it from <strong>Arps decline curves</strong>, a method from 1945, fitted by hand once or twice a year.</p>
 <p>Strathcona’s fleet oil peaked in 2024 and has fallen since early 2025 with about the same number of wells producing. So two questions matter: how big will the drop be, and which wells are dropping faster than they should?</p><figure class="f"><div class="im"><img src="../img/p/datathon/well.jpg" alt="How a heavy-oil well works: a pump at the bottom, turned from the surface by a string of steel rods." width="1600" height="1307" loading="lazy"></div><figcaption>How a heavy-oil well works: a pump at the bottom, turned from the surface by a string of steel rods.</figcaption></figure><h2>Part 1: Evergreen Production Forecast</h2>
@@ -87,7 +89,7 @@
 <li>The new-string and pump-speed findings use matched comparisons with placebo checks. They are observational, so field pilots are the next step.</li>
 </ul><p><strong>Stack:</strong> Python, LightGBM, Poisson and survival models, Databricks, Streamlit.</p><div class="note"><b>About the data.</b> The well data belongs to Strathcona Resources and was provided for the competition only, so it is not published here. The dashboard shown uses made-up wells. Oil is valued at C$345/m³ as a proxy. Results are as presented in the competition.</div>
 </article>
-<div class="next"><span>Next project: <a href="financial-companion.html">Financial Companion</a></span><a href="../index.html#ds">All work</a></div>
+<div class="next"><a href="services.html">Discuss a similar project</a><a href="../index.html#about">My experience</a><span>Next project: <a href="financial-companion.html">Financial Companion</a></span><a href="../index.html#ds">More projects</a></div>
 </div></div>
 <dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
 <script src="page.js"></script>

@@ -29,7 +29,7 @@
 <li><strong>Fetch.</strong> A Python pipeline pulls daily and 4-hour price candles for BTC, ETH and BNB, plus context such as funding rates, open interest and scheduled events.</li>
 <li><strong>Compute.</strong> It calculates indicators (EMA 20, 50 and 200 among them) and writes them as atomic facts: “EMA20 is above EMA50”, not “bullish”.</li>
 <li><strong>Filter.</strong> Duplicates are removed, news is filtered to the assets that matter and ranked, and counts are capped, all in code.</li>
-<li><strong>Hand off.</strong> Everything goes into one <code>bundle.json</code>. A scheduled step reads it and writes a two-tab morning brief: a market read for everyone, and a read on the assets I follow.</li>
+<li><strong>Hand off.</strong> Everything goes into one <code>bundle.json</code>. The planned scheduled step will read it and write a two-tab morning brief covering a market read for everyone, and a read on the assets I follow.</li>
 </ol>
 <h2>Rules it follows</h2>
 <ul>
@@ -42,7 +42,7 @@
 <p>The data pipeline, indicators and facts are built and saving timestamped runs. The context layer, the settings page and the scheduled cloud run are the next pieces.</p>
 <p><strong>Stack:</strong> Python, ccxt, pandas, GitHub Actions.</p>
 </article>
-<div class="next"><span>Next project: <a href="site.html">This website</a></span><a href="../index.html#exploring">All work</a></div>
+<div class="next"><a href="services.html">Discuss a similar project</a><a href="../index.html#about">My experience</a><span>Next project: <a href="site.html">This website</a></span><a href="../index.html#exploring">More projects</a></div>
 </div></div>
 <dialog class="lb" id="lb"><button>Close</button><img alt=""></dialog>
 <script src="page.js"></script>

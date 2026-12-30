@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Ahmed · Data scientist</title>
-<meta name="description" content="Muhammad Ahmed, data scientist. I turn messy data into decisions, and build the tools that act on them.">
+<meta name="description" content="Muhammad Ahmed, data scientist. I evaluate AI systems, build forecasts, and build data tools.">
 <meta property="og:title" content="Muhammad Ahmed · Data scientist">
 <meta property="og:description" content="Data science projects, research and things I build. Master of Data Science and Analytics at the University of Calgary; previously Lead AI Data Analyst at S&amp;P Global.">
 <meta property="og:url" content="https://mahmedkpk.github.io/">
@@ -65,11 +65,25 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 @media (max-width:760px){
  .door{width:calc((100vw - 64px)/3);gap:12px}
  .door b{font-size:13px}
- .skip{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .skip{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
  .cue{bottom:calc(26px + env(safe-area-inset-bottom,0px))}
  .cue svg{width:18px;height:27px}
 }
 
+@media(max-height:680px){
+ .s1 h1{font-size:clamp(22px,5svh,34px)}
+ .s1 .proof,.who{margin:8px 0}
+ .s1 .proof{font-size:14px}
+ .skip{bottom:12px}
+}
+@media(max-height:470px){
+ .s1 .proof,.s1 .who span,.cue{display:none}
+ .s1 h1{font-size:22px}
+ .s1{padding:44px 16px}
+ .shortcuts{margin-top:6px}
+ .q{font-size:28px;margin-bottom:14px}
+ .door{width: min(24vw,34svh)}
+}
 </style>
 </head>
 <body>
@@ -79,7 +93,9 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 <div class="corner"><a href="#about">About</a><a href="#contact" data-contact>Get in touch</a><button class="tbtn" data-theme-btn>Light</button></div>
 <div class="s s1" id="s1">
 <p class="who">Muhammad Ahmed <span>· Data scientist</span></p>
-<h1>I turn <span class="mk">messy data</span> into decisions, and <span class="lo">build the tools</span> that act on them.</h1>
+<h1>I test <span class="mk">AI systems</span>, build forecasts and turn data into tools people can use.</h1>
+<p class="proof">Former Lead AI Data Analyst at S&amp;P Global · Co-author, ACL Findings 2026</p>
+<nav class="shortcuts" aria-label="Start here"><a href="#ds">View case studies</a><a href="p/services.html">Discuss a project</a><a href="#about">Experience</a></nav>
 </div>
 <div class="s s3" id="s3"><h2 class="q" id="q">What brings you here?</h2>
 <nav class="doors" aria-labelledby="q">
@@ -88,14 +104,14 @@ body,body :not(.mono):not(code){font-family:Outfit,system-ui,sans-serif!importan
 <a class="door" href="#research" data-k="research"><span class="tile" aria-hidden="true"><svg viewBox="0 0 100 100"><path class="sk" d="M28 12h32l16 16v60H28z"/><path class="sk" d="M60 12v16h16" opacity=".6"/><rect class="hl" x="35" y="50" width="34" height="9" rx="2"/><path class="sk" d="M36 40h30M36 54.5h28M36 68h30M36 78h20" opacity=".75"/></svg></span><b>Research &amp; writing</b></a>
 </nav></div>
 <button class="cue" id="cue" type="button" aria-label="Scroll down to the three doors"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M5 5l7 6 7-6"/><path d="M5 15l7 6 7-6"/><path d="M5 25l7 6 7-6"/></svg></button>
-<button class="skip ghost" id="skip" type="button">Skip</button>
+<button class="skip ghost" id="skip" type="button">Browse all</button>
 </div>
 </section>
 <script src="assets/common.js"></script>
 <script src="assets/lab.js"></script>
 <script>
 {
-const site=pages({title:'Muhammad Ahmed',exclude:['tools','site'],about:'umer',roles:'one',photo:'cut',bio:'I’m a data scientist who likes working out why things break. At S&amp;P Global I led the analysis of 10,000+ AI agent answers and co-authored an ACL paper on language models missing contradictions. Now I’m studying data science at the University of Calgary, working with everything from heart-disease data to live bus feeds. Off the clock: building tools for anything slow, coffee and long hikes.',layout:'cards',onPage,onIntro});
+const site=pages({title:'Muhammad Ahmed',exclude:['tools','site'],about:'umer',roles:'one',photo:'cut',bio:'At S&amp;P Global (2025–26), I led the analysis of more than 10,000 responses from a production AI agent to identify where it went wrong. I also co-authored <a href="https://aclanthology.org/2026.findings-acl.1675/">a study of how language models detect contradictions in documents</a>.</p><p>I trained as a mechanical engineer and now study data science at the University of Calgary (2026–27). My recent work includes forecasting oil production and building tools around Calgary Transit data. Off the clock, I like coffee and long hikes.',layout:'cards',onPage,onIntro});
 chrome();
 const cv=document.getElementById('bg'),intro=document.getElementById('intro'),s1=document.getElementById('s1'),s3=document.getElementById('s3'),
  cue=document.getElementById('cue'),skip=document.getElementById('skip'),doors=[...document.querySelectorAll('.door')];
@@ -130,6 +146,7 @@ function frame(now){const c=cols(),tm=(now-t0)/1000,st=still();cx.clearRect(0,0,
  const p=PS,T=ease(p/.9),R0=rest(),tt=MS&&mode==='intro'?clamp((MS.y-H*.5)/H,-.5,.5)*.12*T:0;TILT=st?tt:TILT+(tt-TILT)*.06;const Rs={k:R0.k,y:X=>R0.y(X)+TILT*(X-W/2)};
  if(mode==='page')cv.style.opacity=Math.max(.12,.7-scrollY/600);
  else{const out=ease(p/.4),inn=ease((p-.3)/.5);
+  s1.inert=p>.3;s3.inert=p<=.6;skip.style.visibility=p>.3?"hidden":"visible";
   s1.style.opacity=1-out;s1.style.transform=`translateY(${-p*H*.55}px)`;
   s3.style.opacity=inn;s3.style.transform=`translateY(${(1-inn)*H*.4}px)`;s3.classList.toggle('live',p>.6);
   cue.style.opacity=skip.style.opacity=1-ease(p/.3);skip.tabIndex=cue.tabIndex=p>.3?-1:0;cue.style.pointerEvents=p>.3?'none':''}

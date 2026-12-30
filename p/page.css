@@ -29,6 +29,7 @@ h1{font:700 clamp(30px,4vw,46px)/1.08 Outfit,system-ui,sans-serif;letter-spacing
 .st.ok{color:var(--ink)}.st.ok::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#1f9d55;margin-right:6px;vertical-align:1px}
 :root.dark .st.ok::before{background:#3ecf8e}
 .hero{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+.hero figcaption{background:var(--bg);padding:10px 14px;margin:0}
 .hero img{display:block;width:100%;height:auto}
 .hero.tall{max-width:330px;justify-self:center;border-radius:28px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:clamp(20px,3vw,32px)}
